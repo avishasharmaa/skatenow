@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Inbox - SkateNow</title>
+    <link rel="stylesheet" href="navbar.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">SkateNow</div>
+                <button class="hamburger" onclick="toggleMobileMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-links" id="mobileMenu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="how-it-works.html">How It Works</a></li>
+                    <li><a href="coaches.html">Coaches</a></li>
+                    <li><a href="book.html">Book</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="pricing.html">Pricing</a></li>
+                    <li><a href="rinks.html">Find Rinks</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li class="admin-nav-link"><a href="admin.html" id="admin-link" class="active">Admin <span
+                                class="admin-badge hidden" id="escalation-badge">0</span></a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- Login Section -->
+    <div class="login-container" id="admin-login-screen" style="display: none;">
+        <div class="login-card">
+            <div class="login-header">
+                <h2>Admin Access</h2>
+                <p>Please enter your credentials</p>
+            </div>
+            <div class="login-form">
+                <input type="password" id="admin-password" placeholder="Password" class="admin-input" />
+                <button onclick="attemptAdminLogin()" class="btn-primary-2">Access Admin Inbox</button>
+                <p id="login-error" class="login-error"
+                    style="color: #ef4444; display: none; margin-top: 1rem; font-size: 0.9rem;">Invalid password</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Inbox -->
+    <div class="admin-container" id="admin-dashboard-screen" style="display: none;">
+
+
+        <div class="admin-header" style="display: flex; justify-content: space-between; align-items: start;">
+            <div>
+                <h1>Admin Inbox</h1>
+                <p class="admin-subtitle">Manage escalated customer conversations</p>
+            </div>
+            <button onclick="logout()"
+                style="padding: 0.5rem 1rem; background-color: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: white; border-radius: 6px; cursor: pointer;">Logout</button>
+        </div>
+
+
+        <div class="admin-inbox">
+            <!-- Left Panel: Escalation List -->
+            <div class="escalation-list-panel">
+                <div class="list-header">
+                    <h2>Escalated Conversations</h2>
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" onclick="filterConversations('all')">All</button>
+                        <button class="filter-btn" onclick="filterConversations('open')">Open</button>
+                        <button class="filter-btn" onclick="filterConversations('resolved')">Resolved</button>
+                    </div>
+                </div>
+
+                <div class="escalation-list" id="escalation-list">
+                    <div class="empty-state">
+                        <p>📭 No escalated conversations yet</p>
+                        <p class="empty-subtitle">When users escalate issues, they'll appear here</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel: Chat Thread -->
+            <div class="chat-thread-panel">
+                <div class="thread-header" id="thread-header">
+                    <div class="thread-info">
+                        <h2>Select a conversation</h2>
+                        <p class="thread-subtitle">Click on a conversation to view and respond</p>
+                    </div>
+                </div>
+
+                <div class="thread-messages" id="thread-messages">
+                    <div class="empty-state">
+                        <p>💬 No conversation selected</p>
+                    </div>
+                </div>
+
+                <div class="thread-input-area" id="thread-input-area" style="display: none;">
+                    <div class="admin-actions">
+                        <button class="resolve-btn" id="resolve-btn" onclick="resolveConversation()">
+                            ✓ Mark as Resolved
+                        </button>
+                    </div>
+                    <div class="message-input-group">
+                        <textarea id="admin-reply-input" class="admin-reply-input"
+                            placeholder="Type your response to the customer..." rows="3"></textarea>
+                        <button class="send-btn" onclick="sendAdminReply()">Send Reply</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+    <script src="admin.js"></script>
+</body>
+
+</html>

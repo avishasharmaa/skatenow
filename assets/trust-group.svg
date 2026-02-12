@@ -1,0 +1,7 @@
+<svg width="400" height="300" xmlns="http://www.w3.org/2000/svg">
+  <rect width="400" height="300" fill="#fed7d7" />
+  <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="Arial" font-size="24" fill="#c53030">Group Skating Lesson</text>
+  <circle cx="150" cy="150" r="30" fill="#fc8181" opacity="0.6"/>
+  <circle cx="250" cy="150" r="30" fill="#fc8181" opacity="0.6"/>
+  <circle cx="200" cy="100" r="30" fill="#fc8181" opacity="0.6"/>
+</svg>

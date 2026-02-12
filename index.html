@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkateNow - Error-Free Hockey Coaching Bookings</title>
+    <link rel="stylesheet" href="navbar.css">
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<link rel="stylesheet" href="chat.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">SkateNow</div>
+                <button class="hamburger" onclick="toggleMobileMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-links" id="mobileMenu">
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="how-it-works.html">How It Works</a></li>
+                    <li><a href="coaches.html">Coaches</a></li>
+                    <li><a href="book.html">Book</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="pricing.html">Pricing</a></li>
+                    <li><a href="rinks.html">Find Rinks</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li class="admin-nav-link"><a href="admin.html" id="admin-link">Admin <span
+                                class="admin-badge hidden" id="escalation-badge">0</span></a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-headline">Book Hockey Coaching.<br>Zero Errors. Guaranteed.</h1>
+                <p class="hero-subheadline">
+                    AI-powered booking platform that eliminates double bookings, prevents scheduling conflicts,
+                    and ensures every coaching session is verified and error-free.
+                </p>
+                <div class="hero-ctas">
+                    <button class="cta-button cta-primary">For Coaches</button>
+                    <button class="cta-button cta-secondary">For Players & Parents</button>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <img src="assets/hero-skater.svg" alt="Figure skater performing a spin" loading="lazy"
+                    class="hero-image" />
+            </div>
+        </div>
+    </section>
+
+    <!-- SkateNow Assist Marketing Section -->
+    <section class="skatenow-assist-section"
+        style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); padding: 80px 0; color: white;">
+        <div class="container"
+            style="display: flex; align-items: center; justify-content: space-between; gap: 40px; flex-wrap: wrap;">
+            <div class="assist-content" style="flex: 1; min-width: 300px;">
+                <h2 class="section-title" style="color: white; text-align: left; margin-bottom: 20px;">Meet SkateNow
+                    Assist</h2>
+                <p class="section-subtitle"
+                    style="color: #cbd5e1; text-align: left; max-width: 500px; margin-bottom: 30px;">
+                    Your 24/7 intelligent concierge. Whether you need to find a rink, check pricing, or handle a
+                    scheduling conflict, our AI assistant is always ready to help.
+                </p>
+                <ul style="list-style: none; padding: 0; margin-bottom: 32px;">
+                    <li style="margin-bottom: 12px; display: flex; align-items: center; gap: 10px;">
+                        <span
+                            style="background: rgba(124, 58, 237, 0.2); color: #a78bfa; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px;">✓</span>
+                        Instant answers to booking questions
+                    </li>
+                    <li style="margin-bottom: 12px; display: flex; align-items: center; gap: 10px;">
+                        <span
+                            style="background: rgba(124, 58, 237, 0.2); color: #a78bfa; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px;">✓</span>
+                        Direct line to human support when needed
+                    </li>
+                    <li style="display: flex; align-items: center; gap: 10px;">
+                        <span
+                            style="background: rgba(124, 58, 237, 0.2); color: #a78bfa; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px;">✓</span>
+                        Seamless integration with your schedule
+                    </li>
+                </ul>
+                <button onclick="document.getElementById('toggleChatBtn').click()" class="cta-button cta-primary"
+                    style="background: #7c3aed; border-color: #7c3aed;">
+                    Chat with Assist
+                </button>
+            </div>
+            <div class="assist-visual" style="flex: 1; display: flex; justify-content: center; min-width: 300px;">
+                <!-- Mockup of the chat interface -->
+                <div
+                    style="background: white; border-radius: 16px; padding: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.3); width: 100%; max-width: 380px;">
+                    <div
+                        style="display: flex; gap: 12px; margin-bottom: 20px; align-items: center; border-bottom: 1px solid #f1f5f9; padding-bottom: 16px;">
+                        <div
+                            style="width: 40px; height: 40px; background: linear-gradient(135deg, #7c3aed 0%, #ef4444 100%); border-radius: 50%;">
+                        </div>
+                        <div>
+                            <div style="font-weight: 700; color: #0f172a;">SkateNow Assist</div>
+                            <div style="font-size: 12px; color: #22c55e;">● Online</div>
+                        </div>
+                    </div>
+                    <div style="margin-bottom: 16px;">
+                        <div
+                            style="background: #f1f5f9; padding: 12px; border-radius: 12px 12px 12px 4px; color: #334155; font-size: 14px; line-height: 1.5; margin-bottom: 12px;">
+                            Start typing or choose a quick option below! 👇
+                        </div>
+                        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                            <span
+                                style="border: 1px solid #cbd5e1; padding: 6px 12px; border-radius: 20px; font-size: 12px; color: #475569;">Find
+                                rinks</span>
+                            <span
+                                style="border: 1px solid #cbd5e1; padding: 6px 12px; border-radius: 20px; font-size: 12px; color: #475569;">Bookings</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Proof Strip -->
+    <section class="social-proof">
+        <div class="container">
+            <div class="proof-items">
+                <div class="proof-item">
+                    <p class="proof-text">✓ Built for Canadian hockey families</p>
+                </div>
+                <div class="proof-item">
+                    <p class="proof-text">✓ Designed to prevent double bookings</p>
+                </div>
+                <div class="proof-item">
+                    <p class="proof-text">✓ Pilot-ready for New Brunswick</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trusted Across Canada - Image Strip -->
+    <section class="trusted-canada-section">
+        <div class="container">
+            <h2 class="section-title">Trusted Across Canada</h2>
+            <p class="section-subtitle">Serving hockey families from coast to coast</p>
+
+            <div class="trust-image-grid">
+                <div class="trust-image-card">
+                    <img src="assets/trust-rink.svg" alt="Outdoor ice skating rink" loading="lazy" />
+                </div>
+                <div class="trust-image-card">
+                    <img src="assets/trust-skates.svg" alt="Close up of ice skates" loading="lazy" />
+                </div>
+                <div class="trust-image-card">
+                    <img src="assets/trust-group.svg" alt="Group skating lesson" loading="lazy" />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Grid -->
+    <section class="features-section">
+        <div class="container">
+            <h2 class="section-title">Why Coaches & Parents Choose SkateNow</h2>
+            <p class="section-subtitle">Four core features that change everything</p>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <span class="ai-badge">Verified by Coach</span>
+                    <div class="feature-icon">✓</div>
+                    <h3 class="feature-title">Verified Availability</h3>
+                    <p class="feature-description">Real-time calendar sync ensures coaches and players see accurate,
+                        up-to-date availability every time.</p>
+                </div>
+
+                <div class="feature-card">
+                    <span class="ai-badge">High Confidence</span>
+                    <div class="feature-icon">⚡</div>
+                    <h3 class="feature-title">Conflict Prevention</h3>
+                    <p class="feature-description">AI-powered system automatically prevents double bookings before they
+                        happen, zero manual intervention.</p>
+                </div>
+
+                <div class="feature-card">
+                    <span class="ai-badge">Verified by Coach</span>
+                    <div class="feature-icon">🎮</div>
+                    <h3 class="feature-title">Coach Control</h3>
+                    <p class="feature-description">Coaches maintain complete control over availability, pricing, and
+                        session details with one dashboard.</p>
+                </div>
+
+                <div class="feature-card">
+                    <span class="ai-badge">Pending Review</span>
+                    <div class="feature-icon">🔄</div>
+                    <h3 class="feature-title">Real-Time Updates</h3>
+                    <p class="feature-description">Instant notifications keep everyone informed about bookings,
+                        cancellations, and schedule changes instantly.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Human-Verified AI Scheduling Timeline -->
+    <section class="ai-verification-section">
+        <div class="container">
+            <h2 class="section-title">Human-Verified AI Scheduling</h2>
+            <p class="section-subtitle">Four steps to ensure every booking is accurate and conflict-free</p>
+
+            <div class="timeline-wrapper">
+                <div class="timeline-step">
+                    <div class="timeline-icon">📊</div>
+                    <div class="timeline-number">1</div>
+                    <h3 class="timeline-title">AI Aggregates Availability</h3>
+                    <p class="timeline-description">AI collects real-time coach schedules, rink availability, and player
+                        preferences into one unified system</p>
+                </div>
+
+                <div class="timeline-connector"></div>
+
+                <div class="timeline-step">
+                    <div class="timeline-icon">⚡</div>
+                    <div class="timeline-number">2</div>
+                    <h3 class="timeline-title">AI Assigns Confidence Scores</h3>
+                    <p class="timeline-description">Machine learning evaluates each potential booking and assigns a
+                        confidence score based on accuracy and safety</p>
+                </div>
+
+                <div class="timeline-connector"></div>
+
+                <div class="timeline-step">
+                    <div class="timeline-icon">👤</div>
+                    <div class="timeline-number">3</div>
+                    <h3 class="timeline-title">Humans Confirm Uncertainty</h3>
+                    <p class="timeline-description">When AI detects uncertainty, a human expert reviews and confirms the
+                        booking before it proceeds</p>
+                </div>
+
+                <div class="timeline-connector"></div>
+
+                <div class="timeline-step">
+                    <div class="timeline-icon">✓</div>
+                    <div class="timeline-number">4</div>
+                    <h3 class="timeline-title">Verified Sessions Go Live</h3>
+                    <p class="timeline-description">Only verified, conflict-free sessions appear in user calendars. Zero
+                        surprises. Zero errors.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why SkateNow is Different -->
+    <section class="difference-section">
+        <div class="container">
+            <h2 class="section-title">Why SkateNow is Different</h2>
+            <p class="section-subtitle">We're not just another booking platform</p>
+
+            <div class="difference-comparison">
+                <div class="comparison-column">
+                    <h3 class="comparison-title">Most Platforms</h3>
+                    <div class="comparison-card bad">
+                        <div class="comparison-icon">📊</div>
+                        <h4>Scraped Data</h4>
+                        <p>Display outdated coach profiles and rink availability pulled from other sources</p>
+                    </div>
+                    <div class="comparison-card bad">
+                        <div class="comparison-icon">⚙️</div>
+                        <h4>No Verification</h4>
+                        <p>Double bookings happen. Wrong times appear. Coaches get overwhelmed.</p>
+                    </div>
+                    <div class="comparison-card bad">
+                        <div class="comparison-icon">🌍</div>
+                        <h4>One-Size-Fits-All</h4>
+                        <p>Built for generic sports booking. Doesn't understand Canadian hockey.</p>
+                    </div>
+                </div>
+
+                <div class="comparison-divider">VS</div>
+
+                <div class="comparison-column">
+                    <h3 class="comparison-title">SkateNow</h3>
+                    <div class="comparison-card good">
+                        <div class="comparison-icon">🤖</div>
+                        <h4>AI + Human Verification</h4>
+                        <p>Machine learning validates every booking. Coaches confirm uncertain ones.</p>
+                    </div>
+                    <div class="comparison-card good">
+                        <div class="comparison-icon">✓</div>
+                        <h4>Zero Double Bookings</h4>
+                        <p>System guarantees conflict-free sessions. Every booking is locked and verified.</p>
+                    </div>
+                    <div class="comparison-card good">
+                        <div class="comparison-icon">🏒</div>
+                        <h4>Canada-Built, Hockey-First</h4>
+                        <p>Built specifically for Canadian hockey families. Time zones, rinks, and coaching culture
+                            built in.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Rinks Preview -->
+    <section class="rinks-preview-section">
+        <div class="container">
+            <h2 class="section-title">Popular Rinks in Canada</h2>
+            <p class="section-subtitle">Find verified facilities and book sessions at your favorite ice arenas</p>
+
+            <div class="rinks-preview-grid">
+                <a href="rinks.html" class="rink-preview-card">
+                    <div class="rink-preview-image"
+                        style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"></div>
+                    <h3>Moncton Coliseum</h3>
+                    <p>Moncton, NB</p>
+                </a>
+
+                <a href="rinks.html" class="rink-preview-card">
+                    <div class="rink-preview-image"
+                        style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);"></div>
+                    <h3>Saint John Arena</h3>
+                    <p>Saint John, NB</p>
+                </a>
+
+                <a href="rinks.html" class="rink-preview-card">
+                    <div class="rink-preview-image"
+                        style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);"></div>
+                    <h3>Scotiabank Centre</h3>
+                    <p>Halifax, NS</p>
+                </a>
+
+                <a href="rinks.html" class="rink-preview-card">
+                    <div class="rink-preview-image"
+                        style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);"></div>
+                    <h3>Videotron Centre</h3>
+                    <p>Quebec City, QC</p>
+                </a>
+
+                <a href="rinks.html" class="rink-preview-card">
+                    <div class="rink-preview-image"
+                        style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);"></div>
+                    <h3>Scotiabank Arena</h3>
+                    <p>Toronto, ON</p>
+                </a>
+
+                <a href="rinks.html" class="rink-preview-card">
+                    <div class="rink-preview-image"
+                        style="background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);"></div>
+                    <h3>Rogers Arena</h3>
+                    <p>Vancouver, BC</p>
+                </a>
+            </div>
+
+            <div class="rinks-cta">
+                <a href="rinks.html" class="rinks-link">View All Rinks →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Split Section: Coaches vs Parents -->
+    <section class="split-section">
+        <div class="split-left">
+            <div class="split-content">
+                <h2 class="split-title">For Coaches</h2>
+                <p class="split-description">
+                    Build and grow your coaching business without the headache of managing schedules. SkateNow handles
+                    availability, conflicts, and client management—so you focus on coaching.
+                </p>
+                <ul class="split-features">
+                    <li>✓ Set your own rates and availability</li>
+                    <li>✓ Never double-book again</li>
+                    <li>✓ Manage multiple clients easily</li>
+                    <li>✓ Get paid on time, every time</li>
+                </ul>
+                <a href="coaches.html" class="split-button">Explore Coaching</a>
+            </div>
+            <div class="split-image">
+                <img src="assets/coach-teach.svg" alt="Coach teaching technique" loading="lazy" />
+            </div>
+        </div>
+
+        <div class="split-right">
+            <div class="split-image">
+                <img src="assets/child-skate.svg" alt="Happy child skating" loading="lazy" />
+            </div>
+            <div class="split-content">
+                <h2 class="split-title">For Parents</h2>
+                <p class="split-description">
+                    Book verified coaching for your child with zero confusion. See available times, verified coaches,
+                    and transparent pricing—all in one place.
+                </p>
+                <ul class="split-features">
+                    <li>✓ Browse verified coaches</li>
+                    <li>✓ Book with confidence</li>
+                    <li>✓ Real-time schedule updates</li>
+                    <li>✓ Safe, secure payments</li>
+                </ul>
+                <a href="book.html" class="split-button">Book a Session</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <section class="final-cta-section">
+        <div class="container">
+            <div class="final-cta-content">
+                <h2 class="final-cta-title">Ready to Eliminate Scheduling Chaos?</h2>
+                <p class="final-cta-subtitle">Join Canadian hockey families who trust SkateNow</p>
+
+                <div class="final-cta-buttons">
+                    <button class="cta-button cta-primary cta-large">Coach Sign In</button>
+                    <button class="cta-button cta-secondary cta-large">Parent Sign In</button>
+                </div>
+
+                <p class="final-cta-footnote">No credit card required. Start free today.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sessions & Programs -->
+    <section class="sessions-section">
+        <div class="container">
+            <h2 class="section-title">Our Coaching Programs</h2>
+            <p class="section-subtitle">Structured skill development from beginner to elite</p>
+
+            <div class="sessions-grid">
+                <div class="session-card">
+                    <span class="ai-badge">High Confidence</span>
+                    <h3 class="session-title">Power Skating</h3>
+                    <p class="session-description">Build speed, agility, and edge control with elite technique training.
+                    </p>
+                    <a href="book.html" class="session-button">View Availability</a>
+                </div>
+
+                <div class="session-card">
+                    <span class="ai-badge">Verified by Coach</span>
+                    <h3 class="session-title">Shooting & Release</h3>
+                    <p class="session-description">Master accuracy, power, and quick-release shots with personalized
+                        drills.</p>
+                    <a href="book.html" class="session-button">View Availability</a>
+                </div>
+
+                <div class="session-card">
+                    <span class="ai-badge">High Confidence</span>
+                    <h3 class="session-title">Edgework Clinic</h3>
+                    <p class="session-description">Advanced edge techniques for crossovers, transitions, and dynamic
+                        movement.</p>
+                    <a href="book.html" class="session-button">View Availability</a>
+                </div>
+
+                <div class="session-card">
+                    <span class="ai-badge">Pending Review</span>
+                    <h3 class="session-title">Small Group Skills</h3>
+                    <p class="session-description">Focused instruction for 2-4 players with customized development
+                        plans.</p>
+                    <a href="book.html" class="session-button">View Availability</a>
+                </div>
+
+                <div class="session-card">
+                    <span class="ai-badge">High Confidence</span>
+                    <h3 class="session-title">Goalie Foundations</h3>
+                    <p class="session-description">Core positioning, save techniques, and game awareness for emerging
+                        goaltenders.</p>
+                    <a href="book.html" class="session-button">View Availability</a>
+                </div>
+
+                <div class="session-card">
+                    <span class="ai-badge">Verified by Coach</span>
+                    <h3 class="session-title">Team Skills Session</h3>
+                    <p class="session-description">Team-focused drills covering systems, positioning, and game-realistic
+                        scenarios.</p>
+                    <a href="book.html" class="session-button">View Availability</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <h2 class="section-title">How It Works</h2>
+            <p class="section-subtitle">Our AI ensures flawless booking accuracy at every step</p>
+
+            <div class="process-flow">
+                <div class="process-step">
+                    <div class="step-icon">1</div>
+                    <h3 class="step-title">AI Aggregates Coach Availability</h3>
+                    <p class="step-description">
+                        Our system pulls real-time availability from all coaches and rink schedules,
+                        creating a complete, unified view of open slots.
+                    </p>
+                    <div class="step-badge">Real-Time Sync</div>
+                </div>
+
+                <div class="process-arrow">→</div>
+
+                <div class="process-step">
+                    <div class="step-icon">2</div>
+                    <h3 class="step-title">AI Validates & Resolves Conflicts</h3>
+                    <p class="step-description">
+                        Intelligent conflict detection prevents double bookings before they happen.
+                        Every session is verified for accuracy and consistency.
+                    </p>
+                    <div class="step-badge">Conflict Prevention</div>
+                </div>
+
+                <div class="process-arrow">→</div>
+
+                <div class="process-step">
+                    <div class="step-icon">3</div>
+                    <h3 class="step-title">Players Book Verified Sessions</h3>
+                    <p class="step-description">
+                        Players and parents book from a guaranteed, conflict-free calendar.
+                        Instant confirmation. No surprises. No errors.
+                    </p>
+                    <div class="step-badge">Instant Confirmation</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Section -->
+    <section class="trust" id="trust">
+        <div class="container">
+            <h2 class="section-title">Why Accuracy Matters</h2>
+            <p class="section-subtitle">In hockey coaching, mistakes cost time and money</p>
+
+            <div class="trust-grid">
+                <div class="trust-card">
+                    <div class="trust-icon">✓</div>
+                    <h3 class="trust-title">No Double Bookings</h3>
+                    <p class="trust-description">
+                        Once a slot is booked, it's locked. Coaches never double-commit.
+                        Players never show up to a cancelled session.
+                    </p>
+                </div>
+
+                <div class="trust-card">
+                    <div class="trust-icon">✓</div>
+                    <h3 class="trust-title">No Wrong Times</h3>
+                    <p class="trust-description">
+                        Timezone mismatches and scheduling errors are eliminated.
+                        Everyone sees the same, correct information.
+                    </p>
+                </div>
+
+                <div class="trust-card">
+                    <div class="trust-icon">✓</div>
+                    <h3 class="trust-title">Verified Coaches</h3>
+                    <p class="trust-description">
+                        Every coach on the platform is vetted. Every session is guaranteed to happen
+                        with a credentialed professional.
+                    </p>
+                </div>
+
+                <div class="trust-card">
+                    <div class="trust-icon">✓</div>
+                    <h3 class="trust-title">Transparent Pricing</h3>
+                    <p class="trust-description">
+                        See exactly what you're paying before you book.
+                        No hidden fees. No surprise charges.
+                    </p>
+                </div>
+
+                <div class="trust-card">
+                    <div class="trust-icon">✓</div>
+                    <h3 class="trust-title">Conflict Resolution</h3>
+                    <p class="trust-description">
+                        If a session is affected, we resolve it automatically.
+                        Coaches and players are notified instantly with options.
+                    </p>
+                </div>
+
+                <div class="trust-card">
+                    <div class="trust-icon">✓</div>
+                    <h3 class="trust-title">Progress Tracking</h3>
+                    <p class="trust-description">
+                        Track all sessions, cancellations, and skill development in one place.
+                        Complete history. Complete accountability.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 SkateNow. Error-Free Hockey Coaching Bookings.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

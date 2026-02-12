@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkateNow - Book Hockey Coaching Sessions</title>
+    <link rel="stylesheet" href="navbar.css">
+    <link rel="stylesheet" href="book.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">SkateNow</div>
+                <button class="hamburger" onclick="toggleMobileMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-links" id="mobileMenu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="how-it-works.html">How It Works</a></li>
+                    <li><a href="coaches.html">Coaches</a></li>
+                    <li><a href="book.html" class="active">Book</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="pricing.html">Pricing</a></li>
+                    
+                    <li><a href="rinks.html">Find Rinks</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li class="admin-nav-link"><a href="javascript:void(0)" id="admin-link">Admin</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-headline">Book Hockey Coaching. Guaranteed Accuracy.</h1>
+                <p class="hero-subheadline">
+                    See real-time availability from verified coaches. Book with confidence. 
+                    No double bookings. No scheduling errors. Ever.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Banner -->
+    <section class="trust-banner">
+        <div class="container">
+            <div class="trust-badges">
+                <div class="trust-badge">
+                    <div class="badge-icon">✓</div>
+                    <p><strong>Verified Coaches</strong> – All coaches are credentialed and vetted</p>
+                </div>
+                <div class="trust-badge">
+                    <div class="badge-icon">✓</div>
+                    <p><strong>Real-Time Availability</strong> – See open slots updated live</p>
+                </div>
+                <div class="trust-badge">
+                    <div class="badge-icon">✓</div>
+                    <p><strong>Guaranteed Accuracy</strong> – No double bookings. Ever.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Browse Coaches -->
+    <section class="browse-coaches" id="browse">
+        <div class="container">
+            <h2 class="section-title">Find a Coach</h2>
+            <p class="section-subtitle">Filter by skill level, location, and availability</p>
+
+            <div class="filters">
+                <input type="text" class="filter-input" placeholder="Search by coach name or location">
+                <select class="filter-select">
+                    <option>All Skill Levels</option>
+                    <option>Beginner</option>
+                    <option>Intermediate</option>
+                    <option>Advanced</option>
+                </select>
+                <select class="filter-select">
+                    <option>All Times</option>
+                    <option>Early Morning</option>
+                    <option>After School</option>
+                    <option>Evening</option>
+                </select>
+            </div>
+
+            <!-- Coach Cards Grid -->
+            <div class="coaches-grid">
+                
+                <!-- Coach Card 1 -->
+                <div class="coach-card">
+                    <div class="coach-header">
+                        <div class="coach-avatar">JM</div>
+                        <div class="coach-info">
+                            <h3 class="coach-name">James Mitchell</h3>
+                            <p class="coach-credential">USA Hockey Level 4 Coach</p>
+                        </div>
+                    </div>
+
+                    <div class="coach-specialties">
+                        <span class="specialty-tag">Advanced</span>
+                        <span class="specialty-tag">Goalie Training</span>
+                    </div>
+
+                    <div class="coach-stats">
+                        <div class="stat">
+                            <span class="stat-number">4.9</span>
+                            <span class="stat-label">Rating</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">127</span>
+                            <span class="stat-label">Sessions</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">$65/hr</span>
+                            <span class="stat-label">Rate</span>
+                        </div>
+                    </div>
+
+                    <p class="coach-bio">Specializing in advanced technique and goalie coaching. 15+ years experience.</p>
+
+                    <div class="availability-status">
+                        <span class="status-icon">●</span>
+                        <span class="status-text">3 sessions available this week</span>
+                    </div>
+
+                    <button class="btn-view-times" onclick="showCoachModal(this)">View Available Times</button>
+                </div>
+
+                <!-- Coach Card 2 -->
+                <div class="coach-card">
+                    <div class="coach-header">
+                        <div class="coach-avatar">SK</div>
+                        <div class="coach-info">
+                            <h3 class="coach-name">Sarah Kim</h3>
+                            <p class="coach-credential">USA Hockey Level 3 Coach</p>
+                        </div>
+                    </div>
+
+                    <div class="coach-specialties">
+                        <span class="specialty-tag">Intermediate</span>
+                        <span class="specialty-tag">Youth Development</span>
+                    </div>
+
+                    <div class="coach-stats">
+                        <div class="stat">
+                            <span class="stat-number">4.8</span>
+                            <span class="stat-label">Rating</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">95</span>
+                            <span class="stat-label">Sessions</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">$45/hr</span>
+                            <span class="stat-label">Rate</span>
+                        </div>
+                    </div>
+
+                    <p class="coach-bio">Passionate about youth hockey development. Great with kids ages 8-14.</p>
+
+                    <div class="availability-status">
+                        <span class="status-icon">●</span>
+                        <span class="status-text">5 sessions available this week</span>
+                    </div>
+
+                    <button class="btn-view-times" onclick="showCoachModal(this)">View Available Times</button>
+                </div>
+
+                <!-- Coach Card 3 -->
+                <div class="coach-card">
+                    <div class="coach-header">
+                        <div class="coach-avatar">MC</div>
+                        <div class="coach-info">
+                            <h3 class="coach-name">Marcus Chen</h3>
+                            <p class="coach-credential">USA Hockey Level 2 Coach</p>
+                        </div>
+                    </div>
+
+                    <div class="coach-specialties">
+                        <span class="specialty-tag">Beginner</span>
+                        <span class="specialty-tag">Fundamentals</span>
+                    </div>
+
+                    <div class="coach-stats">
+                        <div class="stat">
+                            <span class="stat-number">4.7</span>
+                            <span class="stat-label">Rating</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">210</span>
+                            <span class="stat-label">Sessions</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">$35/hr</span>
+                            <span class="stat-label">Rate</span>
+                        </div>
+                    </div>
+
+                    <p class="coach-bio">Beginner-friendly coach. Patient and encouraging. Perfect first session.</p>
+
+                    <div class="availability-status">
+                        <span class="status-icon">●</span>
+                        <span class="status-text">7 sessions available this week</span>
+                    </div>
+
+                    <button class="btn-view-times" onclick="showCoachModal(this)">View Available Times</button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Coach Modal (Hidden by default) -->
+    <div id="coachModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Available Sessions</h2>
+                <button class="modal-close" onclick="closeCoachModal()">×</button>
+            </div>
+
+            <div class="modal-body">
+                <p class="modal-subtitle">Select a time slot below. All times are in your timezone (EST).</p>
+
+                <div class="sessions-list">
+                    
+                    <!-- Session 1 -->
+                    <div class="session-item">
+                        <div class="session-details">
+                            <p class="session-day">Tuesday, Feb 4</p>
+                            <p class="session-time">3:30 PM - 4:30 PM</p>
+                            <p class="session-location">Riverside Ice Arena</p>
+                        </div>
+                        <div class="session-actions">
+                            <button class="btn-book" onclick="showBookingFlow()">Book Now</button>
+                        </div>
+                    </div>
+
+                    <!-- Session 2 -->
+                    <div class="session-item">
+                        <div class="session-details">
+                            <p class="session-day">Wednesday, Feb 5</p>
+                            <p class="session-time">4:00 PM - 5:00 PM</p>
+                            <p class="session-location">Riverside Ice Arena</p>
+                        </div>
+                        <div class="session-actions">
+                            <button class="btn-book" onclick="showBookingFlow()">Book Now</button>
+                        </div>
+                    </div>
+
+                    <!-- Session 3 -->
+                    <div class="session-item">
+                        <div class="session-details">
+                            <p class="session-day">Thursday, Feb 6</p>
+                            <p class="session-time">3:00 PM - 4:00 PM</p>
+                            <p class="session-location">Riverside Ice Arena</p>
+                        </div>
+                        <div class="session-actions">
+                            <button class="btn-book" onclick="showBookingFlow()">Book Now</button>
+                        </div>
+                    </div>
+
+                    <!-- Session 4 -->
+                    <div class="session-item">
+                        <div class="session-details">
+                            <p class="session-day">Saturday, Feb 8</p>
+                            <p class="session-time">10:00 AM - 11:00 AM</p>
+                            <p class="session-location">Riverside Ice Arena</p>
+                        </div>
+                        <div class="session-actions">
+                            <button class="btn-book" onclick="showBookingFlow()">Book Now</button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="real-time-message">
+                    <p>✓ All times are verified available. Updated in real-time.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Confirmation Modal (Hidden by default) -->
+    <div id="bookingModal" class="modal" style="display: none;">
+        <div class="modal-content modal-confirmation">
+            <div class="modal-header">
+                <h2>Confirm Your Booking</h2>
+                <button class="modal-close" onclick="closeBookingFlow()">×</button>
+            </div>
+
+            <div class="modal-body">
+                
+                <!-- Confirmation Details -->
+                <div class="confirmation-details">
+                    <h3>Booking Details</h3>
+                    
+                    <div class="detail-row">
+                        <span class="detail-label">Coach</span>
+                        <span class="detail-value">James Mitchell</span>
+                    </div>
+
+                    <div class="detail-row">
+                        <span class="detail-label">Date & Time</span>
+                        <span class="detail-value">Tuesday, Feb 4, 3:30 PM - 4:30 PM</span>
+                    </div>
+
+                    <div class="detail-row">
+                        <span class="detail-label">Location</span>
+                        <span class="detail-value">Riverside Ice Arena</span>
+                    </div>
+
+                    <div class="detail-row">
+                        <span class="detail-label">Skill Level</span>
+                        <span class="detail-value">Advanced</span>
+                    </div>
+
+                    <div class="detail-row detail-price">
+                        <span class="detail-label">Total Cost</span>
+                        <span class="detail-value">$65</span>
+                    </div>
+                </div>
+
+                <!-- Guarantees -->
+                <div class="guarantees-box">
+                    <h3>Your Guarantees</h3>
+                    <ul class="guarantee-list">
+                        <li><span class="guarantee-icon">✓</span> Session is confirmed and locked in</li>
+                        <li><span class="guarantee-icon">✓</span> Coach will be available at this time</li>
+                        <li><span class="guarantee-icon">✓</span> No double bookings or scheduling errors</li>
+                        <li><span class="guarantee-icon">✓</span> Coach is verified and credentialed</li>
+                        <li><span class="guarantee-icon">✓</span> You can cancel up to 24 hours before</li>
+                    </ul>
+                </div>
+
+                <!-- Payment Info (Placeholder) -->
+                <div class="payment-section">
+                    <h3>Payment</h3>
+                    <p class="payment-text">A secure payment method is required to confirm. You'll be charged when the session completes successfully.</p>
+                    <div class="payment-placeholder">
+                        <p>💳 Payment information form</p>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="confirmation-actions">
+                    <button class="btn-cancel" onclick="closeBookingFlow()">Cancel</button>
+                    <button class="btn-confirm" onclick="showConfirmationSuccess()">Confirm Booking</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Success Modal (Hidden by default) -->
+    <div id="successModal" class="modal" style="display: none;">
+        <div class="modal-content modal-success">
+            <div class="success-icon">✓</div>
+            <h2 class="success-headline">Booking Confirmed!</h2>
+            <p class="success-message">Your coaching session is locked in and guaranteed.</p>
+
+            <div class="success-details">
+                <h3>What's Next?</h3>
+                <ul class="success-checklist">
+                    <li>
+                        <span class="checklist-icon">📧</span>
+                        <span>Confirmation email sent to you</span>
+                    </li>
+                    <li>
+                        <span class="checklist-icon">📱</span>
+                        <span>Session appears in your calendar</span>
+                    </li>
+                    <li>
+                        <span class="checklist-icon">👨‍🏫</span>
+                        <span>Coach is locked in and confirmed</span>
+                    </li>
+                    <li>
+                        <span class="checklist-icon">🔔</span>
+                        <span>You'll get a reminder 24 hours before</span>
+                    </li>
+                </ul>
+            </div>
+
+            <button class="btn-done" onclick="closeAllModals()">Done</button>
+        </div>
+    </div>
+
+    <!-- How It Works -->
+    <section class="how-it-works" id="how">
+        <div class="container">
+            <h2 class="section-title">How It Works</h2>
+            <p class="section-subtitle">Three simple steps to book with confidence</p>
+
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>Find a Coach</h3>
+                    <p>Browse verified coaches, read reviews, and see their specializations and rates.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>View Real-Time Availability</h3>
+                    <p>See all open sessions updated live. Choose a time that works for you.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>Book & Get Confirmation</h3>
+                    <p>Book instantly. Session is locked in and guaranteed. Coach is confirmed.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 SkateNow. Book hockey coaching with guaranteed accuracy.</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const hamburger = document.querySelector('.hamburger');
+            menu.classList.toggle('active');
+            hamburger.classList.toggle('active');
+        }
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobileMenu').classList.remove('active');
+                document.querySelector('.hamburger').classList.remove('active');
+            });
+        });
+
+        function showCoachModal(button) {
+            document.getElementById('coachModal').style.display = 'flex';
+        }
+
+        function closeCoachModal() {
+            document.getElementById('coachModal').style.display = 'none';
+        }
+
+        function showBookingFlow() {
+            closeCoachModal();
+            document.getElementById('bookingModal').style.display = 'flex';
+        }
+
+        function closeBookingFlow() {
+            document.getElementById('bookingModal').style.display = 'none';
+        }
+
+        function showConfirmationSuccess() {
+            closeBookingFlow();
+            document.getElementById('successModal').style.display = 'flex';
+        }
+
+        function closeAllModals() {
+            document.getElementById('successModal').style.display = 'none';
+            document.getElementById('bookingModal').style.display = 'none';
+            document.getElementById('coachModal').style.display = 'none';
+        }
+
+        // Close modals when clicking outside
+        window.onclick = function(event) {
+            let coachModal = document.getElementById('coachModal');
+            let bookingModal = document.getElementById('bookingModal');
+            let successModal = document.getElementById('successModal');
+            
+            if (event.target == coachModal) {
+                coachModal.style.display = 'none';
+            }
+            if (event.target == bookingModal) {
+                bookingModal.style.display = 'none';
+            }
+            if (event.target == successModal) {
+                successModal.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
+

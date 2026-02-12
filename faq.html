@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - SkateNow</title>
+    <link rel="stylesheet" href="navbar.css">
+    <link rel="stylesheet" href="faq.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">SkateNow</div>
+                <button class="hamburger" onclick="toggleMobileMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-links" id="mobileMenu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="how-it-works.html">How It Works</a></li>
+                    <li><a href="coaches.html">Coaches</a></li>
+                    <li><a href="book.html">Book</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="pricing.html">Pricing</a></li>
+                    
+                    <li><a href="rinks.html">Find Rinks</a></li>
+                    <li><a href="faq.html" class="active">FAQ</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li class="admin-nav-link"><a href="javascript:void(0)" id="admin-link">Admin</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1 class="hero-headline">Frequently Asked Questions</h1>
+            <p class="hero-subheadline">Everything you need to know about SkateNow</p>
+        </div>
+    </section>
+
+    <!-- FAQ Content -->
+    <section class="faq-section">
+        <div class="container">
+            <div class="faq-category">
+                <h2>General Questions</h2>
+                <div class="faq-list">
+                    <div class="faq-item">
+                        <h3>What is SkateNow?</h3>
+                        <p>SkateNow is an AI-powered platform that connects ice hockey players, coaches, and rinks. It guarantees error-free bookings with zero double-bookings and real-time availability.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h3>How much does SkateNow cost?</h3>
+                        <p>For coaches: 12% commission per session. For players: only the coach's rate—no service fees. Both parties have complete pricing transparency.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h3>Is SkateNow available in my area?</h3>
+                        <p>We're currently expanding. Check the "Find Rinks" page for locations near you. If your rink isn't listed, contact us and we'll prioritize it.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-category">
+                <h2>For Coaches</h2>
+                <div class="faq-list">
+                    <div class="faq-item">
+                        <h3>How do I become a coach on SkateNow?</h3>
+                        <p>Sign up, pass our verification process (background check + credential verification), set your availability and rate, and you're ready to accept bookings.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h3>Do I have to use SkateNow exclusively?</h3>
+                        <p>No. You can coach through other platforms or privately. SkateNow integrates with your existing calendar to prevent double-bookings.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h3>How do I get paid?</h3>
+                        <p>Funds are automatically deposited to your chosen account (weekly or monthly) after the 12% commission is deducted.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h3>What if a player cancels?</h3>
+                        <p>Cancellation policies are set by you. SkateNow processes refunds according to your policy and handles customer communication.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-category">
+                <h2>For Players & Parents</h2>
+                <div class="faq-list">
+                    <div class="faq-item">
+                        <h3>How do I book a coaching session?</h3>
+                        <p>Browse coaches on the "Book" page, view their real-time availability, select a time slot, and book. Your session is instantly confirmed and guaranteed.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h3>How do I know the coaches are legitimate?</h3>
+                        <p>Every coach is verified by SkateNow. We check credentials, certifications, and background. All coaches display their qualifications on their profile.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h3>Can I cancel a session?</h3>
+                        <p>Yes. Cancellation terms vary by coach (usually 24-48 hours notice). You can cancel through your dashboard anytime.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h3>What if the coach doesn't show up?</h3>
+                        <p>SkateNow guarantees accuracy. If a coach misses a session, you receive a full refund plus credit for a future session.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-category">
+                <h2>Technical & Account</h2>
+                <div class="faq-list">
+                    <div class="faq-item">
+                        <h3>Is my data safe on SkateNow?</h3>
+                        <p>Yes. All data is encrypted. We never sell or share personal information. We're CCPA compliant and undergo annual security audits.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h3>Can I delete my account?</h3>
+                        <p>Yes. You can request deletion at any time. We'll remove your data within 30 days, except where legally required to retain it.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h3>How do I report a problem?</h3>
+                        <p>Contact our support team through the "Contact" page or email support@skatenow.app. We respond within 24 hours.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact CTA -->
+    <section class="contact-cta">
+        <div class="container">
+            <h2>Didn't find your answer?</h2>
+            <p>Our support team is ready to help.</p>
+            <button class="btn-primary">Contact Us</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 SkateNow. Questions? We're Here to Help.</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('active');
+        }
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobileMenu').classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
+

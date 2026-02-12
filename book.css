@@ -1,0 +1,1006 @@
+/* ========================================
+   SkateNow Book Page - Styles
+   ======================================== */
+
+:root {
+    --primary: #7c3aed;
+    --primary-dark: #6d28d9;
+    --accent: #dc2626;
+    --accent-dark: #b91c1c;
+    --accent-light: #ef4444;
+    --bg-dark: #0f172a;
+    --bg-base: #1a1f2e;
+    --bg-light: #2d3748;
+    --text-primary: #ffffff;
+    --text-secondary: #e5e7eb;
+    --text-muted: #9ca3af;
+    --border: #374151;
+    --gradient-primary: linear-gradient(135deg, #7c3aed 0%, #dc2626 100%);
+}
+
+/* CSS Reset & Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    color: #1a1a1a;
+    background-color: #ffffff;
+    line-height: 1.6;
+}
+
+/* Container */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* ========================================
+   Navigation
+   ======================================== */
+.navbar {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e8e8e8;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 0;
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1a1a1a;
+    letter-spacing: -0.5px;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 40px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #1a1a1a;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #0066ff;
+}
+
+/* ========================================
+   Hero Section
+   ======================================== */
+.hero {
+    padding: 80px 0;
+    background: linear-gradient(135deg, #f0f6ff 0%, #ffffff 100%);
+    text-align: center;
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.hero-headline {
+    font-size: 48px;
+    font-weight: 800;
+    color: #1a1a1a;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+}
+
+.hero-subheadline {
+    font-size: 16px;
+    color: #555555;
+    font-weight: 400;
+    line-height: 1.7;
+}
+
+/* ========================================
+   Trust Banner
+   ======================================== */
+.trust-banner {
+    padding: 40px 0;
+    background-color: #f9fafb;
+    border-top: 1px solid #e8e8e8;
+    border-bottom: 1px solid #e8e8e8;
+}
+
+.trust-badges {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 32px;
+}
+
+.trust-badge {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+}
+
+.badge-icon {
+    width: 40px;
+    height: 40px;
+    background-color: #e3efff;
+    color: #0066ff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.trust-badge p {
+    font-size: 14px;
+    color: #555555;
+    line-height: 1.6;
+}
+
+.trust-badge strong {
+    color: #1a1a1a;
+    display: block;
+    margin-bottom: 2px;
+}
+
+/* ========================================
+   Section Titles
+   ======================================== */
+.section-title {
+    font-size: 40px;
+    font-weight: 800;
+    color: #1a1a1a;
+    text-align: center;
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+}
+
+.section-subtitle {
+    font-size: 15px;
+    color: #666666;
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 48px;
+    font-weight: 400;
+}
+
+/* ========================================
+   Browse Coaches Section
+   ======================================== */
+.browse-coaches {
+    padding: 80px 0;
+    background-color: #ffffff;
+}
+
+.filters {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 60px;
+}
+
+.filter-input,
+.filter-select {
+    padding: 12px 16px;
+    border: 1px solid #e8e8e8;
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: inherit;
+    transition: border-color 0.3s ease;
+}
+
+.filter-input:focus,
+.filter-select:focus {
+    outline: none;
+    border-color: #0066ff;
+    box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.1);
+}
+
+.filter-input::placeholder {
+    color: #999999;
+}
+
+/* ========================================
+   Coaches Grid
+   ======================================== */
+.coaches-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 32px;
+}
+
+.coach-card {
+    background-color: #ffffff;
+    border: 1px solid #e8e8e8;
+    border-radius: 8px;
+    padding: 28px;
+    transition: all 0.3s ease;
+}
+
+.coach-card:hover {
+    box-shadow: 0 8px 24px rgba(0, 102, 255, 0.12);
+    border-color: #0066ff;
+}
+
+.coach-header {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.coach-avatar {
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, #0066ff 0%, #0052cc 100%);
+    color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+.coach-info {
+    flex: 1;
+}
+
+.coach-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 4px;
+}
+
+.coach-credential {
+    font-size: 12px;
+    color: #666666;
+    font-weight: 500;
+}
+
+.coach-specialties {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+
+.specialty-tag {
+    display: inline-block;
+    background-color: #e3efff;
+    color: #0066ff;
+    padding: 4px 12px;
+    border-radius: 16px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.coach-stats {
+    display: flex;
+    gap: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #e8e8e8;
+    margin-bottom: 16px;
+}
+
+.stat {
+    text-align: center;
+}
+
+.stat-number {
+    display: block;
+    font-size: 18px;
+    font-weight: 700;
+    color: #1a1a1a;
+}
+
+.stat-label {
+    display: block;
+    font-size: 11px;
+    color: #999999;
+    margin-top: 2px;
+    text-transform: uppercase;
+}
+
+.coach-bio {
+    font-size: 13px;
+    color: #666666;
+    line-height: 1.6;
+    margin-bottom: 16px;
+}
+
+.availability-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    padding: 12px;
+    background-color: #f0f6ff;
+    border-radius: 6px;
+}
+
+.status-icon {
+    color: #0066ff;
+    font-size: 12px;
+}
+
+.status-text {
+    font-size: 13px;
+    color: #0066ff;
+    font-weight: 500;
+}
+
+.btn-view-times {
+    width: 100%;
+    padding: 12px;
+    background-color: #0066ff;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: inherit;
+}
+
+.btn-view-times:hover {
+    background-color: #0052cc;
+}
+
+.btn-view-times:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.3);
+}
+
+.btn-view-times:active {
+    background-color: #0039a6;
+}
+
+/* ========================================
+   Modal Styles
+   ======================================== */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background-color: #ffffff;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 600px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 28px;
+    border-bottom: 1px solid #e8e8e8;
+}
+
+.modal-header h2 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #1a1a1a;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    font-size: 32px;
+    color: #999999;
+    cursor: pointer;
+    transition: color 0.3s ease;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-close:hover {
+    color: #1a1a1a;
+}
+
+.modal-body {
+    padding: 28px;
+}
+
+.modal-subtitle {
+    font-size: 14px;
+    color: #666666;
+    margin-bottom: 24px;
+    line-height: 1.6;
+}
+
+/* ========================================
+   Sessions List
+   ======================================== */
+.sessions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 28px;
+}
+
+.session-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    border: 1px solid #e8e8e8;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.session-item:hover {
+    border-color: #0066ff;
+    background-color: #f0f6ff;
+}
+
+.session-details {
+    flex: 1;
+}
+
+.session-day {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 4px;
+}
+
+.session-time {
+    font-size: 16px;
+    font-weight: 700;
+    color: #0066ff;
+    margin-bottom: 4px;
+}
+
+.session-location {
+    font-size: 12px;
+    color: #999999;
+}
+
+.session-actions {
+    margin-left: 16px;
+}
+
+.btn-book {
+    padding: 8px 24px;
+    background-color: #0066ff;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: inherit;
+    white-space: nowrap;
+}
+
+.btn-book:hover {
+    background-color: #0052cc;
+}
+
+.btn-book:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.3);
+}
+
+.real-time-message {
+    padding: 16px;
+    background-color: #f0f6ff;
+    border-radius: 6px;
+    text-align: center;
+    font-size: 13px;
+    color: #0066ff;
+    font-weight: 500;
+}
+
+/* ========================================
+   Confirmation Modal
+   ======================================== */
+.modal-confirmation {
+    max-width: 580px;
+}
+
+.confirmation-details {
+    padding: 20px;
+    background-color: #f9fafb;
+    border-radius: 6px;
+    margin-bottom: 24px;
+}
+
+.confirmation-details h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 16px;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #e8e8e8;
+    font-size: 14px;
+}
+
+.detail-row:last-child {
+    border-bottom: none;
+}
+
+.detail-label {
+    color: #666666;
+    font-weight: 500;
+}
+
+.detail-value {
+    color: #1a1a1a;
+    font-weight: 600;
+}
+
+.detail-price {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 2px solid #0066ff;
+    background-color: #ffffff;
+    font-weight: 700;
+}
+
+.detail-price .detail-value {
+    color: #0066ff;
+    font-size: 18px;
+}
+
+.guarantees-box {
+    padding: 20px;
+    background-color: #f0f6ff;
+    border-radius: 6px;
+    margin-bottom: 24px;
+}
+
+.guarantees-box h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 12px;
+}
+
+.guarantee-list {
+    list-style: none;
+}
+
+.guarantee-list li {
+    font-size: 13px;
+    color: #555555;
+    margin-bottom: 8px;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    line-height: 1.5;
+}
+
+.guarantee-icon {
+    color: #0066ff;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.payment-section {
+    margin-bottom: 24px;
+}
+
+.payment-section h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 12px;
+}
+
+.payment-text {
+    font-size: 13px;
+    color: #666666;
+    margin-bottom: 16px;
+    line-height: 1.6;
+}
+
+.payment-placeholder {
+    padding: 40px;
+    background-color: #f9fafb;
+    border: 1px dashed #e8e8e8;
+    border-radius: 6px;
+    text-align: center;
+    color: #999999;
+    font-size: 13px;
+}
+
+.confirmation-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.btn-cancel {
+    flex: 1;
+    padding: 12px;
+    background-color: #f9fafb;
+    color: #1a1a1a;
+    border: 1px solid #e8e8e8;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: inherit;
+}
+
+.btn-cancel:hover {
+    background-color: #f0f0f0;
+}
+
+.btn-cancel:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.2);
+}
+
+.btn-confirm {
+    flex: 1;
+    padding: 12px;
+    background-color: #0066ff;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: inherit;
+}
+
+.btn-confirm:hover {
+    background-color: #0052cc;
+}
+
+.btn-confirm:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.3);
+}
+
+/* ========================================
+   Success Modal
+   ======================================== */
+.modal-success {
+    max-width: 500px;
+    text-align: center;
+}
+
+.success-icon {
+    width: 80px;
+    height: 80px;
+    background-color: #e3f5e3;
+    color: #10b981;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    font-weight: 700;
+    margin: 28px auto 20px;
+}
+
+.success-headline {
+    font-size: 32px;
+    font-weight: 800;
+    color: #1a1a1a;
+    margin-bottom: 8px;
+}
+
+.success-message {
+    font-size: 15px;
+    color: #666666;
+    margin-bottom: 32px;
+    line-height: 1.6;
+}
+
+.success-details {
+    margin-bottom: 28px;
+}
+
+.success-details h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 16px;
+    text-align: left;
+}
+
+.success-checklist {
+    list-style: none;
+    text-align: left;
+}
+
+.success-checklist li {
+    display: flex;
+    gap: 12px;
+    padding: 12px 0;
+    font-size: 14px;
+    color: #555555;
+    align-items: center;
+    line-height: 1.5;
+}
+
+.checklist-icon {
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.btn-done {
+    width: 100%;
+    padding: 12px;
+    background-color: #0066ff;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: inherit;
+}
+
+.btn-done:hover {
+    background-color: #0052cc;
+}
+
+.btn-done:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.3);
+}
+
+/* ========================================
+   How It Works
+   ======================================== */
+.how-it-works {
+    padding: 80px 0;
+    background-color: #f9fafb;
+}
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 32px;
+    margin-top: 60px;
+}
+
+.step-card {
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 8px;
+    border: 1px solid #e8e8e8;
+    text-align: center;
+}
+
+.step-number {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 16px;
+    background-color: #0066ff;
+    color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.step-card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 12px;
+}
+
+.step-card p {
+    font-size: 14px;
+    color: #666666;
+    line-height: 1.6;
+}
+
+/* ========================================
+   Footer
+   ======================================== */
+.footer {
+    padding: 40px 0;
+    background-color: #1a1a1a;
+    color: #ffffff;
+    text-align: center;
+    font-size: 14px;
+}
+
+.footer p {
+    opacity: 0.7;
+}
+
+/* ========================================
+   Responsive Design
+   ======================================== */
+
+/* Tablet (768px and below) */
+@media (max-width: 768px) {
+    .hero-headline {
+        font-size: 36px;
+    }
+
+    .filters {
+        grid-template-columns: 1fr;
+    }
+
+    .trust-badges {
+        grid-template-columns: 1fr;
+    }
+
+    .browse-coaches {
+        padding: 60px 0;
+    }
+
+    .how-it-works {
+        padding: 60px 0;
+    }
+
+    .session-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .session-actions {
+        width: 100%;
+        margin-left: 0;
+        margin-top: 12px;
+    }
+
+    .btn-book {
+        width: 100%;
+    }
+
+    .confirmation-actions {
+        flex-direction: column;
+    }
+
+    .nav-links {
+        gap: 24px;
+    }
+}
+
+/* Mobile (480px and below) */
+@media (max-width: 480px) {
+    .container {
+        padding: 0 16px;
+    }
+
+    .hero-headline {
+        font-size: 28px;
+    }
+
+    .hero-subheadline {
+        font-size: 14px;
+    }
+
+    .section-title {
+        font-size: 28px;
+    }
+
+    .section-subtitle {
+        font-size: 13px;
+    }
+
+    .hero {
+        padding: 48px 0;
+    }
+
+    .browse-coaches,
+    .how-it-works {
+        padding: 48px 0;
+    }
+
+    .coaches-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .coach-stats {
+        gap: 12px;
+    }
+
+    .trust-badge p {
+        font-size: 12px;
+    }
+
+    .filters {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-input,
+    .filter-select {
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+
+    .modal-content {
+        width: 95%;
+        margin: 0;
+    }
+
+    .modal-header,
+    .modal-body {
+        padding: 20px;
+    }
+
+    .modal-header h2 {
+        font-size: 20px;
+    }
+
+    .success-headline {
+        font-size: 24px;
+    }
+
+    .confirmation-actions {
+        flex-direction: column;
+    }
+
+    .btn-confirm,
+    .btn-cancel,
+    .btn-done {
+        width: 100%;
+    }
+
+    .session-item {
+        padding: 12px;
+    }
+
+    .session-time {
+        font-size: 14px;
+    }
+
+    .nav-links {
+        gap: 16px;
+        font-size: 12px;
+    }
+}

@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkateNow for Coaches - Manage Bookings Without Errors</title>
+    <link rel="stylesheet" href="navbar.css">
+    <link rel="stylesheet" href="coaches.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">SkateNow</div>
+                <button class="hamburger" onclick="toggleMobileMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-links" id="mobileMenu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="how-it-works.html">How It Works</a></li>
+                    <li><a href="coaches.html" class="active">Coaches</a></li>
+                    <li><a href="book.html">Book</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="pricing.html">Pricing</a></li>
+                    
+                    <li><a href="rinks.html">Find Rinks</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li class="admin-nav-link"><a href="javascript:void(0)" id="admin-link">Admin</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-headline">Manage Your Coaching Business Without Double Bookings</h1>
+                <p class="hero-subheadline">
+                    SkateNow eliminates scheduling chaos so you can focus on coaching. 
+                    You stay completely in control.
+                </p>
+                <button class="cta-button cta-primary">Start Your Free Trial</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Problem Coaches Face -->
+    <section class="problem">
+        <div class="container">
+            <h2 class="section-title">The Reality of Coaching Right Now</h2>
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <div class="problem-icon">⚠</div>
+                    <h3>Fragmented Schedules</h3>
+                    <p>Players text, email, or call about bookings. Your availability is scattered across your phone, email, and calendar apps.</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon">⚠</div>
+                    <h3>Double Bookings</h3>
+                    <p>You accidentally commit to two sessions at the same time. One player gets cancelled. Your reputation takes a hit.</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon">⚠</div>
+                    <h3>Admin Overhead</h3>
+                    <p>Hours spent confirming sessions, resolving scheduling conflicts, managing cancellations—time you could spend coaching.</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon">⚠</div>
+                    <h3>Lost Revenue</h3>
+                    <p>Gaps in your schedule. Players looking elsewhere because they can't reach you or don't know when you're available.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What SkateNow Does for Coaches -->
+    <section class="benefits" id="benefits">
+        <div class="container">
+            <h2 class="section-title">What SkateNow Does For You</h2>
+            <p class="section-subtitle">Purpose-built for coaches who want to manage more sessions, not more paperwork</p>
+            
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <h3 class="benefit-title">Centralized Availability</h3>
+                    <p class="benefit-description">
+                        One place for players to see your real-time availability. Your calendar is always up-to-date and accurate. 
+                        No more "is he available Tuesday?" calls.
+                    </p>
+                </div>
+
+                <div class="benefit-card">
+                    <h3 class="benefit-title">Automatic Conflict Prevention</h3>
+                    <p class="benefit-description">
+                        Once a session is booked, that time slot is locked. No more accidental double bookings. 
+                        Players can only book times you're actually available.
+                    </p>
+                </div>
+
+                <div class="benefit-card">
+                    <h3 class="benefit-title">Less Admin Work</h3>
+                    <p class="benefit-description">
+                        Confirmations happen automatically. Cancellations update instantly. Your schedule is always accurate. 
+                        No more chase-down emails or phone calls.
+                    </p>
+                </div>
+
+                <div class="benefit-card">
+                    <h3 class="benefit-title">Grow Your Client Base</h3>
+                    <p class="benefit-description">
+                        Visible on the SkateNow platform means more players can find you. Your schedule shows real availability, 
+                        so serious players book with confidence.
+                    </p>
+                </div>
+
+                <div class="benefit-card">
+                    <h3 class="benefit-title">Reliable Payments</h3>
+                    <p class="benefit-description">
+                        Track all sessions and get paid reliably. Full audit trail of who booked when. 
+                        Transparent, accountable, no disputes.
+                    </p>
+                </div>
+
+                <div class="benefit-card">
+                    <h3 class="benefit-title">Time Back to Coaching</h3>
+                    <p class="benefit-description">
+                        Stop managing schedules. Start managing more students. The time you save on admin work 
+                        becomes billable coaching hours.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Protects Your Time -->
+    <section class="time-protection">
+        <div class="container">
+            <h2 class="section-title">How SkateNow Protects Your Time</h2>
+            <div class="time-flow">
+                <div class="time-step">
+                    <div class="time-step-number">1</div>
+                    <h3 class="time-step-title">You Set Your Availability</h3>
+                    <p class="time-step-description">
+                        Enter the times you're available each week. Mark blackout dates. Set your rate. That's it.
+                    </p>
+                </div>
+
+                <div class="time-arrow">→</div>
+
+                <div class="time-step">
+                    <div class="time-step-number">2</div>
+                    <h3 class="time-step-title">Players Can Only Book What's Open</h3>
+                    <p class="time-step-description">
+                        They see your real schedule and book an available slot. No guessing. No back-and-forth emails.
+                    </p>
+                </div>
+
+                <div class="time-arrow">→</div>
+
+                <div class="time-step">
+                    <div class="time-step-number">3</div>
+                    <h3 class="time-step-title">Booking is Instant & Final</h3>
+                    <p class="time-step-description">
+                        That time slot is booked. Locked. Not available to anyone else. No double bookings. Period.
+                    </p>
+                </div>
+            </div>
+
+            <div class="time-benefit-box">
+                <h3>What This Means For You</h3>
+                <ul class="time-benefit-list">
+                    <li><strong>No confirmation emails to send</strong> – Player sees instant confirmation</li>
+                    <li><strong>No schedule conflicts</strong> – Each slot can only be booked once</li>
+                    <li><strong>No manual calendar updates</strong> – SkateNow keeps your calendar current</li>
+                    <li><strong>No cancellation confusion</strong> – Players cancel through the app; you see it immediately</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Overbooking Prevention -->
+    <section class="overbooking">
+        <div class="container">
+            <h2 class="section-title">How SkateNow Prevents Overbooking</h2>
+            <p class="section-subtitle">The system is designed to make overbooking mathematically impossible</p>
+
+            <div class="overbooking-columns">
+                <div class="overbooking-col">
+                    <h3>Without SkateNow</h3>
+                    <div class="scenario-box scenario-bad">
+                        <p class="scenario-title">Tuesday, 3 PM</p>
+                        <p class="scenario-item">Player A texts you: "Can you coach Tuesday 3-4?"</p>
+                        <p class="scenario-item">You say yes via text</p>
+                        <p class="scenario-item">Player B calls: "Tuesday 3 PM available?"</p>
+                        <p class="scenario-item">You forget about A, say yes to B</p>
+                        <p class="scenario-item">Result: Both players show up. One gets cancelled. Reputation damage.</p>
+                    </div>
+                </div>
+
+                <div class="overbooking-col">
+                    <h3>With SkateNow</h3>
+                    <div class="scenario-box scenario-good">
+                        <p class="scenario-title">Tuesday, 3 PM</p>
+                        <p class="scenario-item">You set Tuesday 3-4 PM as available</p>
+                        <p class="scenario-item">Player A books it through SkateNow</p>
+                        <p class="scenario-item">Slot is instantly marked "booked"</p>
+                        <p class="scenario-item">Player B looks and sees "unavailable"</p>
+                        <p class="scenario-item">Result: One session. No conflict. No cancellation. No drama.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="how-prevention-box">
+                <h3>Why This Actually Works</h3>
+                <div class="prevention-steps">
+                    <div class="prevention-step">
+                        <div class="prevention-badge">1</div>
+                        <p><strong>Single Source of Truth</strong> – One calendar, no spreadsheets or phone notes</p>
+                    </div>
+                    <div class="prevention-step">
+                        <div class="prevention-badge">2</div>
+                        <p><strong>Real-Time Updates</strong> – When a slot books, every player sees it immediately</p>
+                    </div>
+                    <div class="prevention-step">
+                        <div class="prevention-badge">3</div>
+                        <p><strong>Atomic Transactions</strong> – A slot either books or doesn't. No in-between.</p>
+                    </div>
+                    <div class="prevention-step">
+                        <div class="prevention-badge">4</div>
+                        <p><strong>Zero Manual Overhead</strong> – No human judgment needed; the system handles it</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Control & Privacy -->
+    <section class="control" id="control">
+        <div class="container">
+            <h2 class="section-title">You're Completely In Control</h2>
+            <p class="section-subtitle">SkateNow reads your availability. You decide what to share.</p>
+
+            <div class="control-grid">
+                <div class="control-card">
+                    <div class="control-icon">🔒</div>
+                    <h3 class="control-title">Read-Only Access</h3>
+                    <p class="control-description">
+                        SkateNow accesses your calendar to understand your availability. 
+                        It does not modify, delete, or change anything without your explicit approval.
+                    </p>
+                </div>
+
+                <div class="control-card">
+                    <div class="control-icon">✋</div>
+                    <h3 class="control-title">You Decide What Appears</h3>
+                    <p class="control-description">
+                        You control which time slots are visible to players. Want to hide your lunch hour? 
+                        It stays hidden. Your calendar, your rules.
+                    </p>
+                </div>
+
+                <div class="control-card">
+                    <div class="control-icon">⚙️</div>
+                    <h3 class="control-title">You Set Your Rate</h3>
+                    <p class="control-description">
+                        You decide your coaching fee. SkateNow doesn't dictate prices. 
+                        You charge what you're worth.
+                    </p>
+                </div>
+
+                <div class="control-card">
+                    <div class="control-icon">📋</div>
+                    <h3 class="control-title">You Accept or Reject</h3>
+                    <p class="control-description">
+                        Before any booking is final, you have the option to review and confirm. 
+                        No automatic commitments made on your behalf.
+                    </p>
+                </div>
+
+                <div class="control-card">
+                    <div class="control-icon">🔌</div>
+                    <h3 class="control-title">You Can Disconnect Anytime</h3>
+                    <p class="control-description">
+                        Don't want SkateNow anymore? Disconnect and your calendar reverts to normal. 
+                        No lock-in. No penalties.
+                    </p>
+                </div>
+
+                <div class="control-card">
+                    <div class="control-icon">👥</div>
+                    <h3 class="control-title">Your Data Is Yours</h3>
+                    <p class="control-description">
+                        SkateNow doesn't sell your coaching history, client lists, or scheduling data. 
+                        Period. Full privacy.
+                    </p>
+                </div>
+            </div>
+
+            <div class="control-statement">
+                <h3>"You Stay In Control"</h3>
+                <p>
+                    SkateNow is a tool that works for you. It doesn't take over your business. 
+                    It doesn't lock you in. It doesn't claim ownership of your clients or your time. 
+                    You remain the decision-maker. SkateNow handles the admin so you don't have to.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works (Technical Overview) -->
+    <section class="how-it-works" id="how">
+        <div class="container">
+            <h2 class="section-title">How It Works (Simple Version)</h2>
+            
+            <div class="setup-steps">
+                <div class="setup-step">
+                    <div class="setup-number">Step 1</div>
+                    <h3>Connect Your Calendar</h3>
+                    <p>Link your Google Calendar, Outlook, or ICalendar. SkateNow reads your current availability.</p>
+                </div>
+
+                <div class="setup-step">
+                    <div class="setup-number">Step 2</div>
+                    <h3>Set Your Availability</h3>
+                    <p>Mark which time slots you're open for coaching. Hide personal time. Set your rate per session.</p>
+                </div>
+
+                <div class="setup-step">
+                    <div class="setup-number">Step 3</div>
+                    <h3>Players Can Book</h3>
+                    <p>Players and parents see your availability on SkateNow. They book a slot. You get notified instantly.</p>
+                </div>
+
+                <div class="setup-step">
+                    <div class="setup-number">Step 4</div>
+                    <h3>Show Up and Coach</h3>
+                    <p>That's it. No confirmations to send. No double bookings to manage. Just coach.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="cta-section" id="cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="section-title">Ready to Simplify Your Schedule?</h2>
+                <p class="cta-subtitle">
+                    No setup fees. No monthly commitment. Try SkateNow free for 30 days.
+                </p>
+                <button class="cta-button cta-primary cta-large">Start Your Free Trial</button>
+                <p class="cta-fine-print">
+                    No credit card required. If you like it, we charge a small commission on bookings only. 
+                    If not, disconnect and move on.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq">
+        <div class="container">
+            <h2 class="section-title">Questions?</h2>
+            
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <h3 class="faq-question">Does SkateNow take a cut of my earnings?</h3>
+                    <p class="faq-answer">
+                        Yes, we charge a small commission on bookings made through our platform. You set your rate; 
+                        we take a percentage. You keep the majority.
+                    </p>
+                </div>
+
+                <div class="faq-item">
+                    <h3 class="faq-question">What if I have existing clients?</h3>
+                    <p class="faq-answer">
+                        You can still coach them outside SkateNow. SkateNow is for new player bookings and simplified scheduling. 
+                        Existing relationships stay as-is.
+                    </p>
+                </div>
+
+                <div class="faq-item">
+                    <h3 class="faq-question">Can I use other booking tools at the same time?</h3>
+                    <p class="faq-answer">
+                        Yes. SkateNow reads your calendar, so if you book time elsewhere, SkateNow knows you're unavailable. 
+                        No double bookings.
+                    </p>
+                </div>
+
+                <div class="faq-item">
+                    <h3 class="faq-question">What if a player cancels?</h3>
+                    <p class="faq-answer">
+                        Cancellations are handled through SkateNow. Your time slot opens up immediately for other players to book. 
+                        You're notified instantly.
+                    </p>
+                </div>
+
+                <div class="faq-item">
+                    <h3 class="faq-question">Is my schedule information private?</h3>
+                    <p class="faq-answer">
+                        Your coaching rates and personal details are private. Players only see your available time slots and expertise level. 
+                        Everything else is protected.
+                    </p>
+                </div>
+
+                <div class="faq-item">
+                    <h3 class="faq-question">How do I get paid?</h3>
+                    <p class="faq-answer">
+                        We handle payments securely. Funds are deposited to your account weekly (or monthly, your choice). 
+                        Full transparency on every transaction.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 SkateNow. Helping coaches manage their time.</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const hamburger = document.querySelector('.hamburger');
+            menu.classList.toggle('active');
+            hamburger.classList.toggle('active');
+        }
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobileMenu').classList.remove('active');
+                document.querySelector('.hamburger').classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
+

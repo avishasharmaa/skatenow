@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkateNow Dashboard - Prototype UI</title>
+    <link rel="stylesheet" href="navbar.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">SkateNow</div>
+                <button class="hamburger" onclick="toggleMobileMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-links" id="mobileMenu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="how-it-works.html">How It Works</a></li>
+                    <li><a href="coaches.html">Coaches</a></li>
+                    <li><a href="book.html">Book</a></li>
+                    <li><a href="dashboard.html" class="active">Dashboard</a></li>
+                    <li><a href="pricing.html">Pricing</a></li>
+                    
+                    <li><a href="rinks.html">Find Rinks</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li class="admin-nav-link"><a href="javascript:void(0)" id="admin-link">Admin</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Role Switcher -->
+    <section class="role-switcher">
+        <div class="container">
+            <div class="role-tabs">
+                <button class="role-tab role-tab-active" onclick="switchRole('coach')">
+                    Coach Dashboard
+                </button>
+                <button class="role-tab" onclick="switchRole('player')">
+                    Player/Parent Dashboard
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         COACH DASHBOARD
+         ======================================== -->
+    <div id="coachDashboard" class="dashboard-view">
+        <div class="container">
+            <div class="dashboard-header">
+                <h1>Your Coaching Schedule</h1>
+                <p class="dashboard-subtitle">All sessions are verified and conflict-free</p>
+            </div>
+
+            <!-- Conflict Alerts -->
+            <section class="alerts-section">
+                <div class="alert alert-success">
+                    <div class="alert-icon">✓</div>
+                    <div class="alert-content">
+                        <p class="alert-title">No Conflicts Detected</p>
+                        <p class="alert-message">Your schedule is clean. All sessions are locked in and verified.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Stats -->
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Sessions This Week</div>
+                    <div class="stat-value">8</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Earnings This Week</div>
+                    <div class="stat-value">$420</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Cancellation Rate</div>
+                    <div class="stat-value">2%</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Player Rating</div>
+                    <div class="stat-value">4.9★</div>
+                </div>
+            </section>
+
+            <!-- Verified Schedule View -->
+            <section class="schedule-section">
+                <div class="section-header">
+                    <h2>This Week's Schedule</h2>
+                    <div class="schedule-controls">
+                        <button class="btn-small">← Prev Week</button>
+                        <button class="btn-small">Next Week →</button>
+                    </div>
+                </div>
+
+                <div class="schedule-grid">
+                    <!-- Monday -->
+                    <div class="day-column">
+                        <div class="day-header">
+                            <p class="day-name">Monday</p>
+                            <p class="day-date">Feb 3</p>
+                        </div>
+                        <div class="sessions-column">
+                            <div class="session-block session-booked">
+                                <div class="session-time">3:00 - 4:00 PM</div>
+                                <div class="session-player">Sarah K.</div>
+                                <div class="session-badge">Locked</div>
+                            </div>
+                            <div class="session-block session-booked">
+                                <div class="session-time">4:30 - 5:30 PM</div>
+                                <div class="session-player">Marcus L.</div>
+                                <div class="session-badge">Locked</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tuesday -->
+                    <div class="day-column">
+                        <div class="day-header">
+                            <p class="day-name">Tuesday</p>
+                            <p class="day-date">Feb 4</p>
+                        </div>
+                        <div class="sessions-column">
+                            <div class="session-block session-booked">
+                                <div class="session-time">3:30 - 4:30 PM</div>
+                                <div class="session-player">James M.</div>
+                                <div class="session-badge">Locked</div>
+                            </div>
+                            <div class="session-block session-available">
+                                <div class="session-time">5:00 - 6:00 PM</div>
+                                <div class="session-player">Available</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Wednesday -->
+                    <div class="day-column">
+                        <div class="day-header">
+                            <p class="day-name">Wednesday</p>
+                            <p class="day-date">Feb 5</p>
+                        </div>
+                        <div class="sessions-column">
+                            <div class="session-block session-booked">
+                                <div class="session-time">4:00 - 5:00 PM</div>
+                                <div class="session-player">Alex T.</div>
+                                <div class="session-badge">Locked</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Thursday -->
+                    <div class="day-column">
+                        <div class="day-header">
+                            <p class="day-name">Thursday</p>
+                            <p class="day-date">Feb 6</p>
+                        </div>
+                        <div class="sessions-column">
+                            <div class="session-block session-available">
+                                <div class="session-time">3:00 - 4:00 PM</div>
+                                <div class="session-player">Available</div>
+                            </div>
+                            <div class="session-block session-booked">
+                                <div class="session-time">4:30 - 5:30 PM</div>
+                                <div class="session-player">Emma R.</div>
+                                <div class="session-badge">Locked</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Friday -->
+                    <div class="day-column">
+                        <div class="day-header">
+                            <p class="day-name">Friday</p>
+                            <p class="day-date">Feb 7</p>
+                        </div>
+                        <div class="sessions-column">
+                            <div class="session-block session-booked">
+                                <div class="session-time">3:30 - 4:30 PM</div>
+                                <div class="session-player">Michael P.</div>
+                                <div class="session-badge">Locked</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Saturday -->
+                    <div class="day-column">
+                        <div class="day-header">
+                            <p class="day-name">Saturday</p>
+                            <p class="day-date">Feb 8</p>
+                        </div>
+                        <div class="sessions-column">
+                            <div class="session-block session-booked">
+                                <div class="session-time">10:00 - 11:00 AM</div>
+                                <div class="session-player">Jason W.</div>
+                                <div class="session-badge">Locked</div>
+                            </div>
+                            <div class="session-block session-booked">
+                                <div class="session-time">1:00 - 2:00 PM</div>
+                                <div class="session-player">Nina H.</div>
+                                <div class="session-badge">Locked</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="legend">
+                    <div class="legend-item">
+                        <div class="legend-color legend-locked"></div>
+                        <span>Locked Session (Confirmed)</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color legend-available"></div>
+                        <span>Available Slot</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Locked Sessions Details -->
+            <section class="locked-sessions-section">
+                <h2>Locked Sessions Details</h2>
+                <p class="section-subtitle">These sessions are confirmed and cannot be double-booked</p>
+
+                <div class="sessions-table">
+                    <div class="table-header">
+                        <div class="col-time">Time</div>
+                        <div class="col-player">Player</div>
+                        <div class="col-status">Status</div>
+                        <div class="col-rate">Rate</div>
+                        <div class="col-action">Action</div>
+                    </div>
+
+                    <div class="table-row">
+                        <div class="col-time">Mon 3:00 PM</div>
+                        <div class="col-player">Sarah Kim</div>
+                        <div class="col-status"><span class="status-badge status-locked">Locked</span></div>
+                        <div class="col-rate">$45</div>
+                        <div class="col-action"><button class="btn-small-text">Details</button></div>
+                    </div>
+
+                    <div class="table-row">
+                        <div class="col-time">Tue 3:30 PM</div>
+                        <div class="col-player">James Mitchell</div>
+                        <div class="col-status"><span class="status-badge status-locked">Locked</span></div>
+                        <div class="col-rate">$65</div>
+                        <div class="col-action"><button class="btn-small-text">Details</button></div>
+                    </div>
+
+                    <div class="table-row">
+                        <div class="col-time">Wed 4:00 PM</div>
+                        <div class="col-player">Alex Thompson</div>
+                        <div class="col-status"><span class="status-badge status-locked">Locked</span></div>
+                        <div class="col-rate">$55</div>
+                        <div class="col-action"><button class="btn-small-text">Details</button></div>
+                    </div>
+
+                    <div class="table-row">
+                        <div class="col-time">Thu 4:30 PM</div>
+                        <div class="col-player">Emma Rodriguez</div>
+                        <div class="col-status"><span class="status-badge status-locked">Locked</span></div>
+                        <div class="col-rate">$45</div>
+                        <div class="col-action"><button class="btn-small-text">Details</button></div>
+                    </div>
+
+                    <div class="table-row">
+                        <div class="col-time">Fri 3:30 PM</div>
+                        <div class="col-player">Michael Park</div>
+                        <div class="col-status"><span class="status-badge status-locked">Locked</span></div>
+                        <div class="col-rate">$55</div>
+                        <div class="col-action"><button class="btn-small-text">Details</button></div>
+                    </div>
+
+                    <div class="table-row">
+                        <div class="col-time">Sat 10:00 AM</div>
+                        <div class="col-player">Jason Williams</div>
+                        <div class="col-status"><span class="status-badge status-locked">Locked</span></div>
+                        <div class="col-rate">$50</div>
+                        <div class="col-action"><button class="btn-small-text">Details</button></div>
+                    </div>
+
+                    <div class="table-row">
+                        <div class="col-time">Sat 1:00 PM</div>
+                        <div class="col-player">Nina Harris</div>
+                        <div class="col-status"><span class="status-badge status-locked">Locked</span></div>
+                        <div class="col-rate">$50</div>
+                        <div class="col-action"><button class="btn-small-text">Details</button></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- ========================================
+         PLAYER/PARENT DASHBOARD
+         ======================================== -->
+    <div id="playerDashboard" class="dashboard-view" style="display: none;">
+        <div class="container">
+            <div class="dashboard-header">
+                <h1>Your Coaching Sessions</h1>
+                <p class="dashboard-subtitle">All your sessions are guaranteed and accurate</p>
+            </div>
+
+            <!-- Notifications -->
+            <section class="notifications-section">
+                <h2>Recent Notifications</h2>
+                <div class="notification-list">
+                    <div class="notification notification-info">
+                        <div class="notification-icon">ℹ</div>
+                        <div class="notification-content">
+                            <p class="notification-title">Session Confirmed</p>
+                            <p class="notification-text">Your coaching session with James Mitchell on Tuesday, Feb 4 at 3:30 PM is confirmed.</p>
+                            <p class="notification-time">2 hours ago</p>
+                        </div>
+                    </div>
+
+                    <div class="notification notification-reminder">
+                        <div class="notification-icon">🔔</div>
+                        <div class="notification-content">
+                            <p class="notification-title">Session Reminder</p>
+                            <p class="notification-text">Your session with Sarah Kim is tomorrow at 3:00 PM at Riverside Ice Arena.</p>
+                            <p class="notification-time">1 day ago</p>
+                        </div>
+                    </div>
+
+                    <div class="notification notification-success">
+                        <div class="notification-icon">✓</div>
+                        <div class="notification-content">
+                            <p class="notification-title">Session Completed</p>
+                            <p class="notification-text">Great session! Sarah Kim has marked your Monday 3:00 PM session as complete.</p>
+                            <p class="notification-time">3 days ago</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Upcoming Sessions -->
+            <section class="upcoming-section">
+                <h2>Upcoming Sessions</h2>
+                <p class="section-subtitle">Your guaranteed sessions are locked in</p>
+
+                <div class="upcoming-sessions">
+                    <div class="upcoming-card">
+                        <div class="card-header">
+                            <div class="coach-avatar">JM</div>
+                            <div class="coach-info">
+                                <p class="coach-name">James Mitchell</p>
+                                <p class="coach-level">Advanced • Goalie Training</p>
+                            </div>
+                            <div class="session-status">
+                                <span class="badge-confirmed">Confirmed</span>
+                            </div>
+                        </div>
+
+                        <div class="card-details">
+                            <div class="detail-row">
+                                <span class="detail-icon">📅</span>
+                                <span>Tuesday, February 4, 2026</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-icon">⏰</span>
+                                <span>3:30 PM - 4:30 PM (EST)</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-icon">📍</span>
+                                <span>Riverside Ice Arena</span>
+                            </div>
+                            <div class="detail-row detail-price">
+                                <span class="detail-icon">💵</span>
+                                <span>$65 per session</span>
+                            </div>
+                        </div>
+
+                        <div class="card-guarantees">
+                            <p class="guarantee-label">This session is guaranteed</p>
+                            <ul class="guarantee-check">
+                                <li>✓ Coach is verified and credentialed</li>
+                                <li>✓ No double bookings or conflicts</li>
+                                <li>✓ Location and time are locked in</li>
+                            </ul>
+                        </div>
+
+                        <div class="card-actions">
+                            <button class="btn-secondary">Add to Calendar</button>
+                            <button class="btn-secondary">View Coach Profile</button>
+                        </div>
+                    </div>
+
+                    <div class="upcoming-card">
+                        <div class="card-header">
+                            <div class="coach-avatar">SK</div>
+                            <div class="coach-info">
+                                <p class="coach-name">Sarah Kim</p>
+                                <p class="coach-level">Intermediate • Youth Development</p>
+                            </div>
+                            <div class="session-status">
+                                <span class="badge-confirmed">Confirmed</span>
+                            </div>
+                        </div>
+
+                        <div class="card-details">
+                            <div class="detail-row">
+                                <span class="detail-icon">📅</span>
+                                <span>Wednesday, February 5, 2026</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-icon">⏰</span>
+                                <span>4:00 PM - 5:00 PM (EST)</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-icon">📍</span>
+                                <span>Riverside Ice Arena</span>
+                            </div>
+                            <div class="detail-row detail-price">
+                                <span class="detail-icon">💵</span>
+                                <span>$45 per session</span>
+                            </div>
+                        </div>
+
+                        <div class="card-guarantees">
+                            <p class="guarantee-label">This session is guaranteed</p>
+                            <ul class="guarantee-check">
+                                <li>✓ Coach is verified and credentialed</li>
+                                <li>✓ No double bookings or conflicts</li>
+                                <li>✓ Location and time are locked in</li>
+                            </ul>
+                        </div>
+
+                        <div class="card-actions">
+                            <button class="btn-secondary">Add to Calendar</button>
+                            <button class="btn-secondary">View Coach Profile</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Booking History -->
+            <section class="history-section">
+                <h2>Booking History</h2>
+                <p class="section-subtitle">View all past sessions and performance</p>
+
+                <div class="history-table">
+                    <div class="table-header">
+                        <div class="col-date">Date</div>
+                        <div class="col-coach">Coach</div>
+                        <div class="col-duration">Duration</div>
+                        <div class="col-status">Status</div>
+                        <div class="col-action">Action</div>
+                    </div>
+
+                    <div class="table-row">
+                        <div class="col-date">Jan 31, 2026</div>
+                        <div class="col-coach">Sarah Kim</div>
+                        <div class="col-duration">1 hour</div>
+                        <div class="col-status"><span class="status-badge status-complete">Completed</span></div>
+                        <div class="col-action"><button class="btn-small-text">Feedback</button></div>
+                    </div>
+
+                    <div class="table-row">
+                        <div class="col-date">Jan 29, 2026</div>
+                        <div class="col-coach">Marcus Chen</div>
+                        <div class="col-duration">1 hour</div>
+                        <div class="col-status"><span class="status-badge status-complete">Completed</span></div>
+                        <div class="col-action"><button class="btn-small-text">Feedback</button></div>
+                    </div>
+
+                    <div class="table-row">
+                        <div class="col-date">Jan 27, 2026</div>
+                        <div class="col-coach">James Mitchell</div>
+                        <div class="col-duration">1 hour</div>
+                        <div class="col-status"><span class="status-badge status-complete">Completed</span></div>
+                        <div class="col-action"><button class="btn-small-text">Feedback</button></div>
+                    </div>
+
+                    <div class="table-row">
+                        <div class="col-date">Jan 25, 2026</div>
+                        <div class="col-coach">Sarah Kim</div>
+                        <div class="col-duration">1 hour</div>
+                        <div class="col-status"><span class="status-badge status-complete">Completed</span></div>
+                        <div class="col-action"><button class="btn-small-text">Feedback</button></div>
+                    </div>
+
+                    <div class="table-row">
+                        <div class="col-date">Jan 22, 2026</div>
+                        <div class="col-coach">Marcus Chen</div>
+                        <div class="col-duration">1 hour</div>
+                        <div class="col-status"><span class="status-badge status-complete">Completed</span></div>
+                        <div class="col-action"><button class="btn-small-text">Feedback</button></div>
+                    </div>
+
+                    <div class="table-row">
+                        <div class="col-date">Jan 20, 2026</div>
+                        <div class="col-coach">James Mitchell</div>
+                        <div class="col-duration">1 hour</div>
+                        <div class="col-status"><span class="status-badge status-complete">Completed</span></div>
+                        <div class="col-action"><button class="btn-small-text">Feedback</button></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CTA to Book More -->
+            <section class="book-more-section">
+                <h2>Want to Book More Sessions?</h2>
+                <p>Browse more coaches and find the perfect fit for your training goals.</p>
+                <button class="btn-primary">Browse All Coaches</button>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const hamburger = document.querySelector('.hamburger');
+            menu.classList.toggle('active');
+            hamburger.classList.toggle('active');
+        }
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobileMenu').classList.remove('active');
+                document.querySelector('.hamburger').classList.remove('active');
+            });
+        });
+
+        function switchRole(role) {
+            // Hide both dashboards
+            document.getElementById('coachDashboard').style.display = 'none';
+            document.getElementById('playerDashboard').style.display = 'none';
+
+            // Remove active class from all tabs
+            document.querySelectorAll('.role-tab').forEach(tab => {
+                tab.classList.remove('role-tab-active');
+            });
+
+            // Show selected dashboard
+            if (role === 'coach') {
+                document.getElementById('coachDashboard').style.display = 'block';
+                document.querySelectorAll('.role-tab')[0].classList.add('role-tab-active');
+            } else {
+                document.getElementById('playerDashboard').style.display = 'block';
+                document.querySelectorAll('.role-tab')[1].classList.add('role-tab-active');
+            }
+        }
+    </script>
+</body>
+</html>
+

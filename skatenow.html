@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkateNow - Book Ice. Train Smarter.</title>
+    <link rel="stylesheet" href="navbar.css">
+    <link rel="stylesheet" href="skatenow.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">SkateNow</div>
+                <button class="hamburger" onclick="toggleMobileMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-links" id="mobileMenu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="how-it-works.html">How It Works</a></li>
+                    <li><a href="coaches.html">Coaches</a></li>
+                    <li><a href="book.html">Book</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="pricing.html">Pricing</a></li>
+                    
+                    <li><a href="rinks.html">Find Rinks</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li class="admin-nav-link"><a href="javascript:void(0)" id="admin-link">Admin</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-headline">SkateNow</h1>
+                <p class="hero-subheadline">Book Ice. Train Smarter.</p>
+                <button class="cta-button">Get Early Access</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <h2 class="section-title">How It Works</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3 class="step-title">Find Ice</h3>
+                    <p class="step-description">Discover available ice time at rinks near you with flexible scheduling options.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3 class="step-title">Book Sessions</h3>
+                    <p class="step-description">Reserve your slot instantly and connect with coaches in your area.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3 class="step-title">Train with Purpose</h3>
+                    <p class="step-description">Maximize every session with structured training and progress tracking.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Who It's For -->
+    <section class="who-its-for" id="who">
+        <div class="container">
+            <h2 class="section-title">Who It's For</h2>
+            <div class="audience">
+                <div class="audience-card">
+                    <h3 class="audience-title">Players</h3>
+                    <p class="audience-description">Access quality ice time and coaching on your schedule. Improve faster with structured programs.</p>
+                </div>
+                <div class="audience-card">
+                    <h3 class="audience-title">Coaches</h3>
+                    <p class="audience-description">Build your reputation, grow your client base, and manage bookings effortlessly.</p>
+                </div>
+                <div class="audience-card">
+                    <h3 class="audience-title">Parents</h3>
+                    <p class="audience-description">Find verified coaches and reliable ice time for your child's development.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why SkateNow -->
+    <section class="why-skatenow" id="why">
+        <div class="container">
+            <h2 class="section-title">Why SkateNow</h2>
+            <div class="benefits">
+                <div class="benefit">
+                    <h3 class="benefit-title">Transparent Pricing</h3>
+                    <p class="benefit-description">No hidden fees. Know exactly what you're paying for quality ice time and expert coaching.</p>
+                </div>
+                <div class="benefit">
+                    <h3 class="benefit-title">Verified Coaches</h3>
+                    <p class="benefit-description">Train with credentialed coaches vetted for expertise and professionalism.</p>
+                </div>
+                <div class="benefit">
+                    <h3 class="benefit-title">Centralized Scheduling</h3>
+                    <p class="benefit-description">Manage all your bookings, sessions, and progress in one intuitive platform.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Coming Soon -->
+    <section class="coming-soon">
+        <div class="container">
+            <div class="coming-soon-content">
+                <h2 class="section-title">Launching Soon</h2>
+                <p class="coming-soon-text">Be the first to experience the future of ice skating sessions.</p>
+                <form class="email-form">
+                    <input 
+                        type="email" 
+                        class="email-input" 
+                        placeholder="Enter your email" 
+                        required
+                    >
+                    <button type="submit" class="submit-button">Notify Me</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 SkateNow. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const hamburger = document.querySelector('.hamburger');
+            menu.classList.toggle('active');
+            hamburger.classList.toggle('active');
+        }
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobileMenu').classList.remove('active');
+                document.querySelector('.hamburger').classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
+

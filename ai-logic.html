@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How AI Works - SkateNow</title>
+    <link rel="stylesheet" href="navbar.css">
+    <link rel="stylesheet" href="ai-logic.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">SkateNow</div>
+                <button class="hamburger" onclick="toggleMobileMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-links" id="mobileMenu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="how-it-works.html">How It Works</a></li>
+                    <li><a href="coaches.html">Coaches</a></li>
+                    <li><a href="book.html">Book</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="pricing.html">Pricing</a></li>
+                    
+                    <li><a href="rinks.html">Find Rinks</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li class="admin-nav-link"><a href="javascript:void(0)" id="admin-link">Admin</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1 class="hero-headline">How SkateNow's AI Works</h1>
+            <p class="hero-subheadline">From raw scheduling data to verified, conflict-free coaching bookings. The complete flow.</p>
+        </div>
+    </section>
+
+    <!-- Main Flow Diagram -->
+    <section class="ai-flow-section">
+        <div class="container">
+            <h2 class="section-title">The Complete AI Logic</h2>
+            <p class="section-subtitle">Three stages: Inputs → Processing → Human Confirmation → Verified Output</p>
+            
+            <!-- Inputs Stage -->
+            <div class="flow-stage">
+                <div class="stage-header">
+                    <h3 class="stage-title">Stage 1: Data Inputs</h3>
+                    <p class="stage-description">Raw scheduling information enters the system</p>
+                </div>
+                
+                <div class="inputs-grid">
+                    <div class="input-card">
+                        <div class="input-icon">📋</div>
+                        <h4>Coach Schedules</h4>
+                        <p>Real-time availability from all registered coaches across Canada</p>
+                    </div>
+                    <div class="input-card">
+                        <div class="input-icon">🏒</div>
+                        <h4>Rink Facilities</h4>
+                        <p>Rink hours, ice time slots, and facility constraints</p>
+                    </div>
+                    <div class="input-card">
+                        <div class="input-icon">👥</div>
+                        <h4>User Requests</h4>
+                        <p>Booking requests from parents and players</p>
+                    </div>
+                </div>
+
+                <div class="flow-arrow">↓</div>
+            </div>
+
+            <!-- Processing Stage -->
+            <div class="flow-stage">
+                <div class="stage-header">
+                    <h3 class="stage-title">Stage 2: AI Processing</h3>
+                    <p class="stage-description">Intelligent analysis and validation</p>
+                </div>
+                
+                <div class="processing-grid">
+                    <div class="process-card">
+                        <div class="process-step-number">1</div>
+                        <h4>AI Validation</h4>
+                        <p>System checks if requested time slot is valid and available across all constraints</p>
+                        <div class="process-example">✓ Coach available<br>✓ Rink available<br>✓ No conflicts</div>
+                    </div>
+                    <div class="process-card">
+                        <div class="process-step-number">2</div>
+                        <h4>Conflict Detection</h4>
+                        <p>AI identifies double bookings, timezone issues, or scheduling conflicts</p>
+                        <div class="process-example">✗ Coach booked twice<br>✗ Wrong rink availability<br>✗ Time zone mismatch</div>
+                    </div>
+                    <div class="process-card">
+                        <div class="process-step-number">3</div>
+                        <h4>Confidence Scoring</h4>
+                        <p>Machine learning assigns a score (0-100%) based on data reliability</p>
+                        <div class="process-example">95% = High Confidence<br>70% = Review Needed<br>50% = Requires Approval</div>
+                    </div>
+                </div>
+
+                <div class="flow-arrow">↓</div>
+            </div>
+
+            <!-- Human Layer Stage -->
+            <div class="flow-stage">
+                <div class="stage-header">
+                    <h3 class="stage-title">Stage 3: Human Confirmation Layer</h3>
+                    <p class="stage-description">When AI uncertainty exists, coaches verify</p>
+                </div>
+                
+                <div class="human-layer-container">
+                    <div class="human-card">
+                        <div class="human-icon">👤</div>
+                        <h4>Automated Path (High Confidence)</h4>
+                        <p>95%+ confidence scores skip human review. AI verdict stands as final.</p>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill high"></div>
+                            <span class="confidence-label">Immediate Booking</span>
+                        </div>
+                    </div>
+
+                    <div class="human-divider">OR</div>
+
+                    <div class="human-card">
+                        <div class="human-icon">🔍</div>
+                        <h4>Review Path (Uncertain)</h4>
+                        <p>70-94% confidence: Coach receives a notification to confirm or reject.</p>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill medium"></div>
+                            <span class="confidence-label">Coach Approval Needed</span>
+                        </div>
+                    </div>
+
+                    <div class="human-divider">OR</div>
+
+                    <div class="human-card">
+                        <div class="human-icon">⚠️</div>
+                        <h4>Escalation Path (Low Confidence)</h4>
+                        <p>Below 70%: SkateNow support team manually reviews before proceeding.</p>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill low"></div>
+                            <span class="confidence-label">Manual Review Required</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flow-arrow">↓</div>
+            </div>
+
+            <!-- Output Stage -->
+            <div class="flow-stage">
+                <div class="stage-header">
+                    <h3 class="stage-title">Stage 4: Verified Output</h3>
+                    <p class="stage-description">Confirmed, conflict-free bookings</p>
+                </div>
+                
+                <div class="output-container">
+                    <div class="output-card success">
+                        <div class="output-icon">✓</div>
+                        <h4>Verified Bookings</h4>
+                        <p>Sessions appear in coach and parent calendars with 100% confidence.</p>
+                        <ul class="output-features">
+                            <li>Instant notifications sent</li>
+                            <li>Payment processed</li>
+                            <li>Session locked in system</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Real Example Section -->
+    <section class="examples-section">
+        <div class="container">
+            <h2 class="section-title">Real Example: A SkateNow Booking</h2>
+            <p class="section-subtitle">How the AI handles a typical booking request from a parent in Toronto</p>
+
+            <div class="example-flow">
+                <div class="example-step">
+                    <div class="example-number">1</div>
+                    <h4>Parent Request</h4>
+                    <p><strong>"Book Power Skating with Coach Mike on Saturday 4 PM at Scotiabank Arena, Toronto"</strong></p>
+                </div>
+
+                <div class="example-arrow">→</div>
+
+                <div class="example-step">
+                    <div class="example-number">2</div>
+                    <h4>AI Validation</h4>
+                    <p>System checks: Coach Mike available? ✓ Rink available? ✓ No conflicts? ✓</p>
+                    <p class="example-result">Confidence: 92%</p>
+                </div>
+
+                <div class="example-arrow">→</div>
+
+                <div class="example-step">
+                    <div class="example-number">3</div>
+                    <h4>Coach Review</h4>
+                    <p>Coach Mike gets notification: "Parent wants to book your 4 PM slot. Confirm?"</p>
+                    <p class="example-result">Coach confirms in 30 seconds</p>
+                </div>
+
+                <div class="example-arrow">→</div>
+
+                <div class="example-step">
+                    <div class="example-number">4</div>
+                    <h4>Booking Confirmed</h4>
+                    <p>Session locked. Parent and coach both see it in their calendars. Payment processed.</p>
+                    <p class="example-result">Zero errors. Perfect booking.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why This Matters Section -->
+    <section class="why-matters-section">
+        <div class="container">
+            <h2 class="section-title">Why This Approach Works</h2>
+
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">⚡</div>
+                    <h3>Speed</h3>
+                    <p>High-confidence bookings process instantly. No waiting. Parents book in seconds.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🎯</div>
+                    <h3>Accuracy</h3>
+                    <p>AI catches 99% of potential errors before they happen. Humans catch the edge cases.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">👥</div>
+                    <h3>Human Touch</h3>
+                    <p>Coaches aren't replaced by AI. They stay in control of uncertain bookings.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🔒</div>
+                    <h3>Trust</h3>
+                    <p>Every booking is verified by either AI confidence or human approval. No surprises.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">📊</div>
+                    <h3>Learning</h3>
+                    <p>Each human confirmation trains the AI to be better next time.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🏒</div>
+                    <h3>Canada-First</h3>
+                    <p>Built for Canadian hockey schedules, time zones, and rink regulations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="container">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <h4>How fast are high-confidence bookings?</h4>
+                    <p>Instant. If AI confidence is 95%+, the booking is locked in immediately. No delays.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Can coaches reject a booking in review?</h4>
+                    <p>Yes. If a coach rejects during the review phase, the parent is offered alternatives immediately.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>What if the AI gets it wrong?</h4>
+                    <p>Rare, but if it does: human coaches catch it in the review phase. Escalation path protects edge cases.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>How does SkateNow learn from mistakes?</h4>
+                    <p>Every human decision (confirmation or rejection) feeds back into the AI training data. It gets smarter over time.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Does this work for all Canadian time zones?</h4>
+                    <p>Yes. The system is built to handle Pacific, Mountain, Central, and Eastern time zones automatically.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>What happens if a rink changes hours?</h4>
+                    <p>The system detects rink updates in real-time and immediately re-validates all overlapping bookings.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to Experience Error-Free Booking?</h2>
+            <p>Let SkateNow's AI handle your scheduling chaos.</p>
+            <a href="book.html" class="cta-button">Book Your First Session</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 SkateNow. AI Logic. Human Touch. Perfect Bookings.</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const hamburger = document.querySelector('.hamburger');
+            menu.classList.toggle('active');
+            hamburger.classList.toggle('active');
+        }
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobileMenu').classList.remove('active');
+                document.querySelector('.hamburger').classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
+

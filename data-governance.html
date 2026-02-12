@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Trust - Data Governance - SkateNow</title>
+    <link rel="stylesheet" href="navbar.css">
+    <link rel="stylesheet" href="data-governance.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">SkateNow</div>
+                <button class="hamburger" onclick="toggleMobileMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-links" id="mobileMenu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="how-it-works.html">How It Works</a></li>
+                    <li><a href="coaches.html">Coaches</a></li>
+                    <li><a href="book.html">Book</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="pricing.html">Pricing</a></li>
+                    
+                    <li><a href="rinks.html">Find Rinks</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li class="admin-nav-link"><a href="javascript:void(0)" id="admin-link">Admin</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1 class="hero-headline">AI Trust & Transparency</h1>
+            <p class="hero-subheadline">How SkateNow uses AI responsibly. Understanding the three risk zones.</p>
+        </div>
+    </section>
+
+    <!-- Three Risk Zones Section -->
+    <section class="zones-section">
+        <div class="container">
+            <h2 class="section-title">The Three Risk Zones</h2>
+            <p class="section-subtitle">Transparency in how SkateNow processes your data</p>
+
+            <div class="zones-grid">
+                <!-- Zone A: Strategic Intelligence -->
+                <div class="zone-card zone-a">
+                    <div class="zone-icon">📊</div>
+                    <div class="zone-label">Zone A</div>
+                    <h3 class="zone-title">Strategic Intelligence</h3>
+                    <p class="zone-description">
+                        AI learns from patterns to improve SkateNow's platform. We analyze non-identifiable data to understand booking trends, rink usage patterns, and scheduling friction points.
+                    </p>
+                    <div class="zone-examples">
+                        <h4>Examples of data we use:</h4>
+                        <ul>
+                            <li>Peak booking times across all rinks</li>
+                            <li>Seasonal demand patterns</li>
+                            <li>Most popular session types</li>
+                            <li>Average session duration trends</li>
+                            <li>Geographic rink utilization</li>
+                        </ul>
+                    </div>
+                    <p class="zone-note">
+                        <strong>What this means:</strong> We never identify individual users in this analysis. It's purely aggregate, trend-based intelligence used to make SkateNow better for everyone.
+                    </p>
+                </div>
+
+                <!-- Zone B: Personalized Context -->
+                <div class="zone-card zone-b">
+                    <div class="zone-icon">🔐</div>
+                    <div class="zone-label">Zone B</div>
+                    <h3 class="zone-title">Personalized Context</h3>
+                    <p class="zone-description">
+                        Coach preferences and user-specific data (saved rinks, availability preferences) are stored securely per user profile. This data personalizes your SkateNow experience.
+                    </p>
+                    <div class="zone-examples">
+                        <h4>Examples of data we store:</h4>
+                        <ul>
+                            <li>Your saved rink preferences</li>
+                            <li>Coach availability schedules</li>
+                            <li>Favorite coaching partners</li>
+                            <li>Booking history</li>
+                            <li>Communication preferences</li>
+                        </ul>
+                    </div>
+                    <p class="zone-note">
+                        <strong>What this means:</strong> This data is encrypted, access-controlled, and never shared with third parties. It exists solely to serve your account.
+                    </p>
+                </div>
+
+                <!-- Zone C: Data We Never Collect -->
+                <div class="zone-card zone-c">
+                    <div class="zone-icon">🚫</div>
+                    <div class="zone-label">Zone C</div>
+                    <h3 class="zone-title">Data We Never Collect</h3>
+                    <p class="zone-description">
+                        SkateNow operates under strict data minimization principles. We explicitly do NOT collect or store certain sensitive information.
+                    </p>
+                    <div class="zone-examples">
+                        <h4>We never store:</h4>
+                        <ul>
+                            <li>❌ SIN numbers (Social Insurance Numbers)</li>
+                            <li>❌ Full home addresses</li>
+                            <li>❌ Credit card details</li>
+                            <li>❌ Private medical data</li>
+                            <li>❌ Biometric information</li>
+                            <li>❌ Government ID numbers</li>
+                        </ul>
+                    </div>
+                    <p class="zone-note">
+                        <strong>What this means:</strong> These data types are unnecessary for delivering SkateNow's core service and create risk. We choose not to collect them.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Principles Section -->
+    <section class="principles-section">
+        <div class="container">
+            <h2 class="section-title">Our AI Trust Principles</h2>
+
+            <div class="principles-grid">
+                <div class="principle-item">
+                    <div class="principle-number">1</div>
+                    <h3>Data Minimization</h3>
+                    <p>We collect only what's necessary to run SkateNow. Less data = less risk.</p>
+                </div>
+                <div class="principle-item">
+                    <div class="principle-number">2</div>
+                    <h3>User Control</h3>
+                    <p>You decide what data SkateNow can access. Privacy controls are built in, not added later.</p>
+                </div>
+                <div class="principle-item">
+                    <div class="principle-number">3</div>
+                    <h3>Transparency</h3>
+                    <p>We're honest about how AI works in SkateNow. No black boxes. No surprises.</p>
+                </div>
+                <div class="principle-item">
+                    <div class="principle-number">4</div>
+                    <h3>Security First</h3>
+                    <p>Encryption, access controls, and regular audits protect your data from unauthorized access.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="container">
+            <h2 class="section-title">Common Questions</h2>
+
+            <div class="faq-container">
+                <div class="faq-item">
+                    <h4>How does SkateNow use AI?</h4>
+                    <p>AI prevents double bookings, suggests optimal times for coaches, and identifies scheduling conflicts before they happen. All AI decisions can be overridden by users.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Can I delete my data?</h4>
+                    <p>Yes. You can request data deletion at any time through your account settings. We remove all personal data within 30 days.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Who has access to my information?</h4>
+                    <p>Only you and the person you're booking with (coach or player) see your data. SkateNow staff access data only when resolving disputes or for security purposes.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>Is my payment information safe?</h4>
+                    <p>We never store credit card numbers. Payments are processed through industry-standard payment processors (Stripe/Square) with full PCI compliance.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>How often is SkateNow audited?</h4>
+                    <p>SkateNow undergoes annual third-party security audits. Results are available upon request for enterprise partners.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>What happens if there's a data breach?</h4>
+                    <p>We notify affected users within 24 hours and work with security experts to contain and remediate. Transparency is our standard.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Questions about your data?</h2>
+            <p>Contact our privacy team directly. We respond to all inquiries within 48 hours.</p>
+            <a href="contact.html" class="cta-button">Get in Touch</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 SkateNow. Trust. Transparency. AI Done Right.</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('active');
+        }
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobileMenu').classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
+

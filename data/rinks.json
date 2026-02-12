@@ -1,0 +1,88 @@
+{
+  "rinks": [
+    {
+      "id": 1,
+      "name": "Moncton Coliseum",
+      "city": "Moncton",
+      "province": "NB",
+      "address": "601 Main St, Moncton, NB E1C 1E8"
+    },
+    {
+      "id": 2,
+      "name": "Saint John Arena",
+      "city": "Saint John",
+      "province": "NB",
+      "address": "75 Pettingill St, Saint John, NB E2N 2K6"
+    },
+    {
+      "id": 3,
+      "name": "Fredericton Playgrounds",
+      "city": "Fredericton",
+      "province": "NB",
+      "address": "65 Carleton St, Fredericton, NB E3B 3S4"
+    },
+    {
+      "id": 4,
+      "name": "Bathurst Civic Centre Ice Arena",
+      "city": "Bathurst",
+      "province": "NB",
+      "address": "415 St. George St, Bathurst, NB E2A 1A3"
+    },
+    {
+      "id": 5,
+      "name": "Campbellton Civic Centre",
+      "city": "Campbellton",
+      "province": "NB",
+      "address": "15 Roseberry St, Campbellton, NB E3N 3G7"
+    },
+    {
+      "id": 6,
+      "name": "Scotiabank Centre",
+      "city": "Halifax",
+      "province": "NS",
+      "address": "1800 Argyle St, Halifax, NS B3J 3N8"
+    },
+    {
+      "id": 7,
+      "name": "Lens Learning Centre",
+      "city": "Sydney",
+      "province": "NS",
+      "address": "385 Main St, Sydney, NS B1P 5K3"
+    },
+    {
+      "id": 8,
+      "name": "Videotron Centre",
+      "city": "Quebec City",
+      "province": "QC",
+      "address": "250 Boulevard Wilfrid-Hamel, Quebec City, QC G1L 5A7"
+    },
+    {
+      "id": 9,
+      "name": "Scotiabank Arena",
+      "city": "Toronto",
+      "province": "ON",
+      "address": "40 Bay St, Toronto, ON M5J 2N8"
+    },
+    {
+      "id": 10,
+      "name": "Rogers Place",
+      "city": "Edmonton",
+      "province": "AB",
+      "address": "10220 104 Ave NW, Edmonton, AB T5J 0H6"
+    },
+    {
+      "id": 11,
+      "name": "Scotiabank Saddledome",
+      "city": "Calgary",
+      "province": "AB",
+      "address": "19 St NW, Calgary, AB T2N 2T9"
+    },
+    {
+      "id": 12,
+      "name": "Rogers Arena",
+      "city": "Vancouver",
+      "province": "BC",
+      "address": "800 Griffiths Way, Vancouver, BC V6B 6G1"
+    }
+  ]
+}

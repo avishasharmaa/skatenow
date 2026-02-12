@@ -1,0 +1,205 @@
+/* ========================================
+   How It Works Page - Styles
+   ======================================== */
+
+:root {
+    --primary: #7c3aed;
+    --primary-dark: #6d28d9;
+    --accent: #dc2626;
+    --accent-dark: #b91c1c;
+    --accent-light: #ef4444;
+    --bg-dark: #0f172a;
+    --bg-base: #1a1f2e;
+    --bg-light: #2d3748;
+    --text-primary: #ffffff;
+    --text-secondary: #e5e7eb;
+    --text-muted: #9ca3af;
+    --border: #374151;
+    --gradient-primary: linear-gradient(135deg, #7c3aed 0%, #dc2626 100%);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    color: #1a1a1a;
+    background-color: #ffffff;
+    line-height: 1.6;
+}
+
+/* Hero Section */
+.hero {
+    padding: 80px 0;
+    background: linear-gradient(135deg, #f0f6ff 0%, #ffffff 100%);
+    text-align: center;
+}
+
+.hero-headline {
+    font-size: 48px;
+    font-weight: 800;
+    color: #1a1a1a;
+    line-height: 1.2;
+    margin-bottom: 16px;
+}
+
+.hero-subheadline {
+    font-size: 16px;
+    color: #555555;
+    line-height: 1.7;
+}
+
+/* Section Styles */
+.section-title {
+    font-size: 40px;
+    font-weight: 800;
+    color: #1a1a1a;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.section-subtitle {
+    font-size: 15px;
+    color: #666666;
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 48px;
+}
+
+.section-coaches,
+.section-players,
+.section-technology {
+    padding: 80px 0;
+}
+
+.section-players {
+    background-color: #f9fafb;
+}
+
+/* Steps Grid */
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 32px;
+}
+
+.step-card {
+    background-color: #f9fafb;
+    padding: 40px;
+    border-radius: 8px;
+    border: 1px solid #e8e8e8;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.step-card:hover {
+    box-shadow: 0 8px 24px rgba(0, 102, 255, 0.12);
+    border-color: #0066ff;
+}
+
+.step-number {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 16px;
+    background-color: #0066ff;
+    color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.step-card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 12px;
+}
+
+.step-card p {
+    font-size: 14px;
+    color: #666666;
+    line-height: 1.6;
+}
+
+/* Tech Grid */
+.tech-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 32px;
+}
+
+.tech-card {
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 8px;
+    border: 1px solid #e8e8e8;
+}
+
+.tech-card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 12px;
+}
+
+.tech-card p {
+    font-size: 14px;
+    color: #666666;
+    line-height: 1.6;
+}
+
+/* Footer */
+.footer {
+    padding: 40px 0;
+    background-color: #1a1a1a;
+    color: #ffffff;
+    text-align: center;
+    font-size: 14px;
+}
+
+.footer p {
+    opacity: 0.7;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero-headline {
+        font-size: 36px;
+    }
+
+    .section-title {
+        font-size: 32px;
+    }
+
+    .section-coaches,
+    .section-players,
+    .section-technology {
+        padding: 60px 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 16px;
+    }
+
+    .hero-headline {
+        font-size: 28px;
+    }
+
+    .hero {
+        padding: 48px 0;
+    }
+
+    .section-title {
+        font-size: 26px;
+    }
+
+    .step-card {
+        padding: 28px;
+    }
+}

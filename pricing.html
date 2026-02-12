@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing - SkateNow</title>
+    <link rel="stylesheet" href="navbar.css">
+    <link rel="stylesheet" href="pricing.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">SkateNow</div>
+                <button class="hamburger" onclick="toggleMobileMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-links" id="mobileMenu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="how-it-works.html">How It Works</a></li>
+                    <li><a href="coaches.html">Coaches</a></li>
+                    <li><a href="book.html">Book</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="pricing.html" class="active">Pricing</a></li>
+                    
+                    <li><a href="rinks.html">Find Rinks</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li class="admin-nav-link"><a href="javascript:void(0)" id="admin-link">Admin</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1 class="hero-headline">Transparent, Fair Pricing</h1>
+            <p class="hero-subheadline">Coaches set their rates. We take a small commission. No hidden fees.</p>
+        </div>
+    </section>
+
+    <!-- Pricing Table -->
+    <section class="pricing-section">
+        <div class="container">
+            <h2 class="section-title">How Pricing Works</h2>
+            <p class="section-subtitle">Simple commission structure for coaches. No monthly fees.</p>
+
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>For Coaches</h3>
+                    <div class="pricing-item">
+                        <p class="pricing-label">Commission per session</p>
+                        <p class="pricing-value">12%</p>
+                    </div>
+                    <div class="pricing-item">
+                        <p class="pricing-label">Monthly fee</p>
+                        <p class="pricing-value">$0</p>
+                    </div>
+                    <div class="pricing-item">
+                        <p class="pricing-label">Booking fee</p>
+                        <p class="pricing-value">$0</p>
+                    </div>
+                    <p class="pricing-description">You set your rate. We take 12%. You keep 88%.</p>
+                    <button class="btn-primary">Become a Coach</button>
+                </div>
+
+                <div class="pricing-card">
+                    <h3>For Players & Parents</h3>
+                    <div class="pricing-item">
+                        <p class="pricing-label">Booking cost</p>
+                        <p class="pricing-value">Free</p>
+                    </div>
+                    <div class="pricing-item">
+                        <p class="pricing-label">Service fee</p>
+                        <p class="pricing-value">$0</p>
+                    </div>
+                    <div class="pricing-item">
+                        <p class="pricing-label">Membership</p>
+                        <p class="pricing-value">$0</p>
+                    </div>
+                    <p class="pricing-description">You pay only the coaching rate set by your coach. Nothing more.</p>
+                    <button class="btn-primary">Find a Coach</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="container">
+            <h2 class="section-title">Pricing Questions</h2>
+
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <h3>Why does SkateNow take a commission?</h3>
+                    <p>We operate the platform that ensures error-free bookings, handles payments, verifies coaches, and provides customer support. The commission covers these services.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>Can coaches set their own rates?</h3>
+                    <p>Yes. You decide your hourly rate, and SkateNow takes 12% of each session. You set the price; we handle the accuracy.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>Are there hidden fees?</h3>
+                    <p>No. For coaches: 12% per session, period. For players: the coach's rate only. No surprise charges.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>What if a session gets cancelled?</h3>
+                    <p>Cancellations are handled per coach policy. SkateNow only charges commission on completed sessions.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>How do coaches get paid?</h3>
+                    <p>Funds are deposited to your account weekly (or monthly, your choice) after commission is deducted.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>Is there a minimum transaction size?</h3>
+                    <p>No. Every session, no matter the length or rate, follows the same transparent pricing model.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 SkateNow. Transparent Pricing. Zero Hidden Fees.</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('active');
+        }
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobileMenu').classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
+

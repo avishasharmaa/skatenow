@@ -1,0 +1,216 @@
+/* ========================================
+   SkateNow Navbar - Shared Styles
+   ======================================== */
+
+:root {
+    --primary: #7c3aed;
+    --accent: #dc2626;
+    --bg-dark: #0f172a;
+    --text-primary: #ffffff;
+    --border: #374151;
+}
+
+/* Navbar Styles */
+.navbar {
+    background-color: var(--bg-dark);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.5px;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 8px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-primary);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 8px 12px;
+    border-bottom: 2px solid transparent;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+}
+
+.nav-links a.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+}
+
+/* Admin Link Styling */
+.admin-nav-link {
+    margin-left: auto;
+}
+
+.admin-nav-link a {
+    font-size: 12px;
+    opacity: 0.6;
+    padding: 6px 10px;
+}
+
+.admin-nav-link a:hover {
+    opacity: 1;
+}
+
+.admin-nav-link a.logged-in {
+    opacity: 1;
+    color: var(--accent);
+}
+
+/* Admin Badge Counter */
+.admin-badge {
+    display: inline-block;
+    background-color: var(--accent);
+    color: white;
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: center;
+    line-height: 22px;
+    margin-left: 4px;
+    vertical-align: middle;
+    animation: pulse 2s infinite;
+}
+
+.admin-badge.hidden {
+    display: none;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}
+
+/* Hamburger Menu */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    gap: 5px;
+}
+
+.hamburger span {
+    width: 24px;
+    height: 2px;
+    background-color: var(--text-primary);
+    transition: all 0.3s ease;
+    border-radius: 2px;
+}
+
+.hamburger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(10px, 10px);
+}
+
+.hamburger.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(8px, -8px);
+}
+
+/* ========================================
+   Mobile Responsive
+   ======================================== */
+
+@media (max-width: 900px) {
+    .hamburger {
+        display: flex;
+    }
+
+    .nav-links {
+        position: fixed;
+        left: 0;
+        top: 60px;
+        width: 100%;
+        height: calc(100vh - 60px);
+        background-color: var(--bg-dark);
+        flex-direction: column;
+        gap: 0;
+        padding: 20px 0;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .nav-links.active {
+        max-height: calc(100vh - 60px);
+        overflow-y: auto;
+    }
+
+    .nav-links li {
+        width: 100%;
+    }
+
+    .nav-links a {
+        display: block;
+        padding: 12px 24px;
+        border-bottom: 1px solid #2d3748;
+        border-right: 3px solid transparent;
+        border-bottom-color: transparent;
+        font-size: 14px;
+    }
+
+    .nav-links a:hover {
+        background-color: #2d3748;
+    }
+
+    .nav-links a.active {
+        background-color: #374151;
+        border-right-color: var(--accent);
+    }
+}
+
+@media (max-width: 480px) {
+    .logo {
+        font-size: 18px;
+    }
+
+    .nav-links a {
+        padding: 12px 20px;
+        font-size: 13px;
+    }
+}
+
+/* Container for all pages */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 16px;
+    }
+}

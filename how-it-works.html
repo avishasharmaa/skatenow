@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How It Works - SkateNow</title>
+    <link rel="stylesheet" href="navbar.css">
+    <link rel="stylesheet" href="how-it-works.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">SkateNow</div>
+                <button class="hamburger" onclick="toggleMobileMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-links" id="mobileMenu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="how-it-works.html" class="active">How It Works</a></li>
+                    <li><a href="coaches.html">Coaches</a></li>
+                    <li><a href="book.html">Book</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="pricing.html">Pricing</a></li>
+                    
+                    <li><a href="rinks.html">Find Rinks</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li class="admin-nav-link"><a href="javascript:void(0)" id="admin-link">Admin</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1 class="hero-headline">AI-Powered Accuracy. Every Single Time.</h1>
+            <p class="hero-subheadline">Our intelligent validation system prevents conflicts, validates times, and ensures perfect bookings. Here's how.</p>
+        </div>
+    </section>
+
+    <!-- How It Works: Step-by-Step -->
+    <section class="how-section">
+        <div class="container">
+            <h2 class="section-title">The Validation Pipeline</h2>
+            
+            <!-- Step 1: AI Aggregation -->
+            <div class="step-block">
+                <div class="step-header">
+                    <div class="step-number">1</div>
+                    <h3>AI Aggregation</h3>
+                </div>
+                <div class="step-content">
+                    <p>SkateNow collects real-time availability data from coaches across your region. Our AI aggregates schedules, facility bookings, travel times, and coach preferences into a single unified view. No manual updates. No delays. Just live, accurate data.</p>
+                    <div class="feature-list">
+                        <div class="feature-item">✓ Real-time coach calendars</div>
+                        <div class="feature-item">✓ Facility availability sync</div>
+                        <div class="feature-item">✓ Travel time calculations</div>
+                        <div class="feature-item">✓ Automatic data refresh</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2: Validation Layer -->
+            <div class="step-block">
+                <div class="step-header">
+                    <div class="step-number">2</div>
+                    <h3>Validation Layer</h3>
+                </div>
+                <div class="step-content">
+                    <p>Before any booking is confirmed, our validation engine runs comprehensive checks. Is the coach actually available? Does the time slot exist? Are there conflicts? Our system catches everything before it becomes a problem.</p>
+                    <div class="feature-list">
+                        <div class="feature-item">✓ Availability verification</div>
+                        <div class="feature-item">✓ Time slot validation</div>
+                        <div class="feature-item">✓ Conflict detection</div>
+                        <div class="feature-item">✓ Facility capacity checks</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 3: Conflict Prevention -->
+            <div class="step-block">
+                <div class="step-header">
+                    <div class="step-number">3</div>
+                    <h3>Conflict Prevention</h3>
+                </div>
+                <div class="step-content">
+                    <p>Double bookings are impossible on SkateNow. Our system uses real-time locking to ensure a coach can never be booked twice for the same time. The moment a booking is confirmed, that time slot is locked.</p>
+                    <div class="feature-list">
+                        <div class="feature-item">✓ Real-time slot locking</div>
+                        <div class="feature-item">✓ Atomic transactions</div>
+                        <div class="feature-item">✓ Concurrent booking protection</div>
+                        <div class="feature-item">✓ Instant confirmation</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 4: Booking Confirmation -->
+            <div class="step-block">
+                <div class="step-header">
+                    <div class="step-number">4</div>
+                    <h3>Booking Confirmation</h3>
+                </div>
+                <div class="step-content">
+                    <p>Once validated, both coach and parent receive instant confirmations with all details locked in. Location, time, coach name, experience level—everything is clear and verified. Your booking is guaranteed.</p>
+                    <div class="feature-list">
+                        <div class="feature-item">✓ Instant notifications</div>
+                        <div class="feature-item">✓ Verified coach details</div>
+                        <div class="feature-item">✓ Crystal-clear booking terms</div>
+                        <div class="feature-item">✓ Easy access in dashboard</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 5: Continuous Monitoring -->
+            <div class="step-block">
+                <div class="step-header">
+                    <div class="step-number">5</div>
+                    <h3>Continuous Monitoring Loop</h3>
+                </div>
+                <div class="step-content">
+                    <p>The validation doesn't stop after booking. Our system continuously monitors the session until game time. If anything changes—coach availability, facility issues, conflicts—we proactively notify you with options. You stay in control.</p>
+                    <div class="feature-list">
+                        <div class="feature-item">✓ Pre-session check-ins</div>
+                        <div class="feature-item">✓ Real-time alerts</div>
+                        <div class="feature-item">✓ Change notifications</div>
+                        <div class="feature-item">✓ Proactive conflict resolution</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why This Matters -->
+    <section class="why-section">
+        <div class="container">
+            <h2 class="section-title">Why Accuracy Matters</h2>
+            <div class="why-grid">
+                <div class="why-card">
+                    <div class="why-icon">🎯</div>
+                    <h4>No Scheduling Chaos</h4>
+                    <p>Eliminate double bookings, missed sessions, and last-minute cancellations caused by errors.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">⏱️</div>
+                    <h4>Time You Can Trust</h4>
+                    <p>Every booking validated against real facility schedules and coach availability.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">🤝</div>
+                    <h4>Coaches & Parents Win</h4>
+                    <p>Coaches fill calendars reliably. Parents book with confidence. Everyone succeeds.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon">📊</div>
+                    <h4>Complete Audit Trail</h4>
+                    <p>Every change, every booking, every conflict logged and traceable.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to Experience Accurate Bookings?</h2>
+            <p>Join coaches and parents who never worry about scheduling conflicts again.</p>
+            <a href="book.html" class="btn-primary">Book a Session Now</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 SkateNow. Perfect bookings, guaranteed.</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const hamburger = document.querySelector('.hamburger');
+            menu.classList.toggle('active');
+            hamburger.classList.toggle('active');
+        }
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobileMenu').classList.remove('active');
+                document.querySelector('.hamburger').classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
+

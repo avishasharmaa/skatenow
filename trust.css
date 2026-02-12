@@ -1,0 +1,517 @@
+/* ========================================
+   Trust & Safety Page - Styles
+   ======================================== */
+
+:root {
+    --primary: #7c3aed;
+    --primary-dark: #6d28d9;
+    --accent: #dc2626;
+    --accent-dark: #b91c1c;
+    --accent-light: #ef4444;
+    --bg-dark: #0f172a;
+    --bg-base: #1a1f2e;
+    --bg-light: #2d3748;
+    --text-primary: #ffffff;
+    --text-secondary: #e5e7eb;
+    --text-muted: #9ca3af;
+    --border: #374151;
+    --gradient-primary: linear-gradient(135deg, #7c3aed 0%, #dc2626 100%);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    color: var(--text);
+    background-color: #ffffff;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* Hero Section */
+.hero {
+    padding: 80px 0;
+    background: linear-gradient(135deg, var(--bg-light) 0%, #ffffff 100%);
+    text-align: center;
+}
+
+.hero-headline {
+    font-size: 48px;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.2;
+    margin-bottom: 16px;
+}
+
+.hero-subheadline {
+    font-size: 16px;
+    color: var(--text-light);
+    line-height: 1.7;
+}
+
+/* Section Styles */
+.section {
+    padding: 80px 0;
+}
+
+.section:nth-child(even) {
+    background-color: var(--bg-light);
+}
+
+.section-title {
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 48px;
+    text-align: center;
+}
+
+.section-subtitle {
+    font-size: 16px;
+    color: var(--text-light);
+    text-align: center;
+    margin-bottom: 48px;
+}
+
+/* Verification Grid */
+.verification-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 28px;
+}
+
+.verification-card {
+    background-color: #ffffff;
+    padding: 32px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.verification-card:hover {
+    box-shadow: 0 8px 24px rgba(0, 102, 255, 0.12);
+    border-color: var(--primary);
+    transform: translateY(-4px);
+}
+
+.verification-card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 12px;
+}
+
+.verification-card p {
+    font-size: 14px;
+    color: var(--text-light);
+    line-height: 1.6;
+}
+
+/* Privacy Cards */
+.privacy-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 32px;
+}
+
+.privacy-card {
+    background-color: #ffffff;
+    padding: 36px;
+    border-radius: 8px;
+    border-left: 4px solid var(--primary);
+}
+
+.privacy-card h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 16px;
+}
+
+.privacy-card p {
+    font-size: 14px;
+    color: var(--text-light);
+    line-height: 1.7;
+}
+
+/* Accuracy Grid */
+.accuracy-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 28px;
+}
+
+.accuracy-card {
+    background-color: #ffffff;
+    padding: 28px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+}
+
+.accuracy-card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 12px;
+}
+
+.accuracy-card p {
+    font-size: 14px;
+    color: var(--text-light);
+    line-height: 1.6;
+}
+
+/* Disputes Section */
+.disputes-content {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.dispute-item {
+    background-color: #ffffff;
+    padding: 24px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    border-left: 3px solid var(--primary);
+}
+
+.dispute-item h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 8px;
+}
+
+.dispute-item p {
+    font-size: 14px;
+    color: var(--text-light);
+    line-height: 1.6;
+}
+
+/* Footer */
+.footer {
+    padding: 40px 0;
+    background-color: var(--text);
+    color: #ffffff;
+    text-align: center;
+    font-size: 14px;
+}
+
+.footer p {
+    opacity: 0.7;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero-headline {
+        font-size: 36px;
+    }
+
+    .section-title {
+        font-size: 28px;
+    }
+
+    .section {
+        padding: 60px 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 16px;
+    }
+
+    .hero-headline {
+        font-size: 28px;
+    }
+
+    .hero {
+        padding: 48px 0;
+    }
+
+    .section-title {
+        font-size: 24px;
+    }
+
+    .verification-card,
+    .privacy-card,
+    .accuracy-card,
+    .dispute-item {
+        padding: 20px;
+    }
+
+    .verification-grid,
+    .privacy-grid,
+    .accuracy-grid {
+        gap: 16px;
+    }
+}
+
+/* Hero Section */
+.hero {
+    padding: 80px 0;
+    background: linear-gradient(135deg, #f0f6ff 0%, #ffffff 100%);
+    text-align: center;
+}
+
+.hero-headline {
+    font-size: 48px;
+    font-weight: 800;
+    color: #1a1a1a;
+    line-height: 1.2;
+    margin-bottom: 16px;
+}
+
+.hero-subheadline {
+    font-size: 16px;
+    color: #555555;
+    line-height: 1.7;
+}
+
+/* Section Styles */
+.section {
+    padding: 80px 0;
+}
+
+.section:nth-child(even) {
+    background-color: #f9fafb;
+}
+
+.section-title {
+    font-size: 36px;
+    font-weight: 800;
+    color: #1a1a1a;
+    margin-bottom: 48px;
+    text-align: center;
+}
+
+/* Verification Grid */
+.verification-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 28px;
+}
+
+.verification-card {
+    background-color: #ffffff;
+    padding: 32px;
+    border-radius: 8px;
+    border: 1px solid #e8e8e8;
+    text-align: center;
+}
+
+.verification-card:hover {
+    box-shadow: 0 8px 24px rgba(0, 102, 255, 0.12);
+    border-color: #0066ff;
+    transform: translateY(-4px);
+    transition: all 0.3s ease;
+}
+
+.verification-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+}
+
+.verification-card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 12px;
+}
+
+.verification-card p {
+    font-size: 14px;
+    color: #666666;
+    line-height: 1.6;
+}
+
+/* Privacy Cards */
+.privacy-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 32px;
+}
+
+.privacy-card {
+    background-color: #ffffff;
+    padding: 36px;
+    border-radius: 8px;
+    border-left: 4px solid #0066ff;
+}
+
+.privacy-card h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 16px;
+}
+
+.privacy-card p {
+    font-size: 14px;
+    color: #666666;
+    line-height: 1.7;
+}
+
+/* Accuracy Grid */
+.accuracy-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 28px;
+}
+
+.accuracy-item {
+    background-color: #ffffff;
+    padding: 28px;
+    border-radius: 8px;
+    border: 1px solid #e8e8e8;
+}
+
+.accuracy-item h4 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #0066ff;
+    margin-bottom: 12px;
+}
+
+.accuracy-item p {
+    font-size: 14px;
+    color: #666666;
+    line-height: 1.6;
+}
+
+/* Disputes Section */
+.disputes-list {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.dispute-item {
+    background-color: #ffffff;
+    padding: 24px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    border-left: 3px solid #0066ff;
+}
+
+.dispute-item h4 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 8px;
+}
+
+.dispute-item p {
+    font-size: 14px;
+    color: #666666;
+    line-height: 1.6;
+}
+
+/* CTA Section */
+.cta-section {
+    text-align: center;
+    padding-top: 40px;
+}
+
+.cta-headline {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 16px;
+}
+
+.cta-text {
+    font-size: 15px;
+    color: #666666;
+    margin-bottom: 24px;
+}
+
+.btn-primary {
+    padding: 12px 28px;
+    background-color: #0066ff;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: inherit;
+    display: inline-block;
+}
+
+.btn-primary:hover {
+    background-color: #0052cc;
+}
+
+/* Footer */
+.footer {
+    padding: 40px 0;
+    background-color: #1a1a1a;
+    color: #ffffff;
+    text-align: center;
+    font-size: 14px;
+}
+
+.footer p {
+    opacity: 0.7;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero-headline {
+        font-size: 36px;
+    }
+
+    .section-title {
+        font-size: 28px;
+    }
+
+    .section {
+        padding: 60px 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 16px;
+    }
+
+    .hero-headline {
+        font-size: 28px;
+    }
+
+    .hero {
+        padding: 48px 0;
+    }
+
+    .section-title {
+        font-size: 24px;
+    }
+
+    .verification-card,
+    .privacy-card,
+    .accuracy-item,
+    .dispute-item {
+        padding: 20px;
+    }
+
+    .verification-grid,
+    .privacy-grid,
+    .accuracy-grid {
+        gap: 16px;
+    }
+}
