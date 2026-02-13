@@ -67,20 +67,113 @@ window.logout = function () {
 // State
 let currentConversation = null;
 
+// ==========================================
+// Digital Handshake / HITL Review Logic
+// ==========================================
+
 function initAdminDashboard() {
-
     renderConversationList();
+    updateReviewQueue(); // New HITL Queue
 
-    // Set up auto-refresh every 5 seconds to catch new messages
-    setInterval(renderConversationList, 5000);
+    // Set up auto-refresh every 5 seconds
+    setInterval(() => {
+        renderConversationList();
+        updateReviewQueue();
+    }, 5000);
 
-    // Initial check for selected conversation
-    const params = new URLSearchParams(window.location.search);
-    const selectedId = params.get('id');
-    if (selectedId) {
-        selectConversation(selectedId);
-    }
+    // Listen for queue updates
+    window.addEventListener('skatenow_queue_updated', updateReviewQueue);
 }
+
+/**
+ * Render Review Queue Items
+ */
+function updateReviewQueue() {
+    // Only if we have a container for this - let's reuse the escalation list panel or add a new section
+    // For this simple demo, I'll prepend pending reviews to the list container
+    const queue = ReviewQueue.getAll().filter(i => i.status === 'pending');
+    const container = document.getElementById('escalation-list');
+
+    // We want to keep existing conversations but maybe show a separate section?
+    // Let's create a clear section at the top of the list if there are pending reviews
+
+    // First, verify if we already added the header for reviews
+    let reviewSection = document.getElementById('review-queue-section');
+    if (!reviewSection) {
+        reviewSection = document.createElement('div');
+        reviewSection.id = 'review-queue-section';
+        reviewSection.className = 'review-queue-section';
+        reviewSection.style.marginBottom = '20px';
+        reviewSection.style.borderBottom = '1px solid rgba(255,255,255,0.1)';
+        reviewSection.style.paddingBottom = '10px';
+
+        // Insert at top
+        if (container.firstChild) {
+            container.insertBefore(reviewSection, container.firstChild);
+        } else {
+            container.appendChild(reviewSection);
+        }
+    }
+
+    if (queue.length === 0) {
+        reviewSection.innerHTML = ''; // Hide if empty
+        reviewSection.style.display = 'none';
+        return;
+    }
+
+    reviewSection.style.display = 'block';
+
+    let html = `
+        <h3 style="color: #fbbf24; font-size: 0.8rem; text-transform: uppercase; margin-bottom: 10px;">
+            ⚠️ Pending AI Reviews (${queue.length})
+        </h3>
+    `;
+
+    queue.forEach(item => {
+        html += `
+            <div class="review-card" style="background: rgba(251, 191, 36, 0.1); border: 1px solid #fbbf24; border-radius: 6px; padding: 10px; margin-bottom: 10px;">
+                <div style="display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 5px; color: #fbbf24;">
+                    <span>${item.review_reason}</span>
+                    <span>${new Date(item.timestamp).toLocaleTimeString()}</span>
+                </div>
+                <div style="font-size: 0.9rem; color: #e5e7eb; margin-bottom: 8px;">
+                    <strong>User:</strong> "${escapeHtml(item.payload.data.message)}"<br>
+                    <strong>AI Draft:</strong> "${escapeHtml(item.ai_draft)}"
+                </div>
+                <div style="display: flex; gap: 5px;">
+                    <button onclick="approveReview('${item.id}')" style="flex: 1; background: #059669; border: none; color: white; padding: 5px; border-radius: 4px; cursor: pointer; font-size: 0.8rem;">Approve</button>
+                    <button onclick="editReview('${item.id}')" style="flex: 1; background: #2563eb; border: none; color: white; padding: 5px; border-radius: 4px; cursor: pointer; font-size: 0.8rem;">Edit</button>
+                    <button onclick="rejectReview('${item.id}')" style="flex: 1; background: #dc2626; border: none; color: white; padding: 5px; border-radius: 4px; cursor: pointer; font-size: 0.8rem;">Reject</button>
+                </div>
+            </div>
+        `;
+    });
+
+    reviewSection.innerHTML = html;
+}
+
+// Global actions for review buttons
+window.approveReview = function (id) {
+    ReviewQueue.updateStatus(id, 'approved');
+    updateReviewQueue();
+};
+
+window.rejectReview = function (id) {
+    ReviewQueue.updateStatus(id, 'rejected');
+    updateReviewQueue();
+};
+
+window.editReview = function (id) {
+    const queue = ReviewQueue.getAll();
+    const item = queue.find(i => i.id === id);
+    if (!item) return;
+
+    const newText = prompt("Edit AI Response:", item.ai_draft);
+    if (newText !== null) {
+        ReviewQueue.updateStatus(id, 'approved', newText); // Confirming edit acts as approval
+        updateReviewQueue();
+    }
+};
 
 /**
  * Render the list of conversations in the left sidebar

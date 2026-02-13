@@ -448,6 +448,11 @@ const ChatWidget = {
     isOpen: false,
 
     init() {
+        // Ensure session ID exists
+        if (typeof PayloadSchema !== 'undefined') {
+            PayloadSchema.buildPayload('init', {});
+        }
+
         this.renderWidget();
         this.attachListeners();
         this.loadHistory();
@@ -561,18 +566,38 @@ const ChatWidget = {
             return;
         }
 
-        // Use existing AI engine
+        // 1. Build Payload
+        const payload = PayloadSchema.buildPayload('user_message', {
+            message: userText,
+            context: {
+                role: getAuthState() ? getAuthState().role : 'Visitor',
+                page: window.location.pathname
+            }
+        });
+
+        // 2. Build Prompts (Simulated - in real app would go to LLM)
+        const prompts = PromptBuilder.build(payload);
+
+        // 3. Detect Intent (Existing Logic acting as "LLM")
         const intentResult = AIResponseEngine.detectIntent(userText);
 
+        // 4. Check HITL Rules
+        const hitlCheck = HITLRules.check(intentResult, { message: userText });
+
         setTimeout(() => {
-            this.addMessage('ai', intentResult.response);
+            if (hitlCheck.required) {
+                // Queue for Review
+                ReviewQueue.add(payload, intentResult.response, hitlCheck.reason);
+                this.addSystemMessage(`AI Draft (${hitlCheck.reason}): "${intentResult.response}"`);
+                this.addSystemMessage('⚠ Response queued for Admin Review (Digital Handshake)');
 
-            // Save to history
-            ChatHistory.saveMessage(userText, intentResult.response, intentResult.needsEscalation);
-            updateEscalationBadge();
-
-            if (intentResult.needsEscalation) {
-                this.addSystemMessage('This conversation has been flagged for admin review.');
+                // Save placeholder in history
+                ChatHistory.saveMessage(userText, "[Pending Admin Review]", true);
+                updateEscalationBadge(); // Triggers badge on admin side too if they are viewing
+            } else {
+                // Auto-send
+                this.addMessage('ai', intentResult.response);
+                ChatHistory.saveMessage(userText, intentResult.response, false);
             }
         }, 600);
     },
@@ -643,6 +668,37 @@ const ChatWidget = {
         this.lastHistoryLength = history.length;
     },
 
+    // Poll for HITL approvals
+    checkReviewStatus() {
+        // We need the current session ID
+        const sessionId = localStorage.getItem('skatenow_session_id');
+        if (!sessionId) return;
+
+        // Check for completed reviews (Approved/Edited/Rejected)
+        // In a real app, the server would push this or we'd mark as 'displayed'
+        // Here we just look for status changes in our local mock queue
+        const completed = ReviewQueue.getCompletedForSession(sessionId);
+
+        completed.forEach(item => {
+            // Check if we've already displayed this using a local tracker or attribute
+            // Since this is a simple mock, let's just use a processed flag in localStorage
+            if (localStorage.getItem('displayed_' + item.id)) return;
+
+            // Mark displayed
+            localStorage.setItem('displayed_' + item.id, 'true');
+
+            if (item.status === 'approved' || item.status === 'edited') {
+                const response = item.admin_edits || item.ai_draft;
+                this.addMessage('ai', response);
+                ChatHistory.saveMessage("[System: Response Approved]", response, false);
+            } else if (item.status === 'rejected') {
+                const response = "I'm sorry, I couldn't process that request at this time. Please try rephrasing or contact support.";
+                this.addMessage('ai', response);
+                ChatHistory.saveMessage("[System: Response Rejected]", response, false);
+            }
+        });
+    },
+
     checkForNewMessages() {
         const history = ChatHistory.getAll();
         if (history.length > (this.lastHistoryLength || 0)) {
@@ -653,6 +709,9 @@ const ChatWidget = {
                 setTimeout(() => document.getElementById('toggleChatBtn').style.transform = 'scale(1)', 200);
             }
         }
+
+        // Also check review status
+        this.checkReviewStatus();
     }
 };
 
